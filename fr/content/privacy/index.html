@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="fr-CA" data-world="content">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Politique de confidentialité de Content · Postal Media</title>
+<meta name="description" content="Ce que Content fait de l’information, sur iPhone, iPad, Mac, Apple TV et Android. Pas de compte, aucun pistage, et rien de vous gardé chez nous.">
+<link rel="stylesheet" href="/assets/css/site.css">
+<link rel="icon" href="/assets/brand/content-icon.png">
+<link rel="alternate" hreflang="en" href="https://postalmedia.io/content/privacy/">
+<link rel="alternate" hreflang="fr" href="https://postalmedia.io/fr/content/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://postalmedia.io/content/privacy/">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="home" href="/fr/">Postal Media</a>
+    <nav>
+      <a href="/fr/content/">Content</a>
+      <a href="/fr/plateau/">Plateau</a>
+      <a href="/fr/support/">Aide</a>
+      <a class="lang" href="/content/privacy/" lang="en" hreflang="en" aria-label="English">EN</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <p class="label">Content · Juridique</p>
+      <h1 class="display display--sm" style="margin-bottom:2rem">Politique de confidentialité</h1>
+      <div class="doc">
+<p><strong>Dernière mise à jour&nbsp;: 28 septembre 2026</strong></p>
+<p>Content est faite par Postal Media. Cette politique couvre Content sur iPhone, iPad, Mac et Apple TV, ainsi que sur Android. Elle décrit exactement ce que l&#x27;application fait de l&#x27;information. Elle a été rédigée à partir d&#x27;un examen du code source de l&#x27;application plutôt que d&#x27;un modèle, et elle doit pouvoir être vérifiée par rapport à son comportement. Là où les deux versions diffèrent, elle le dit.</p>
+
+<h2>En bref</h2>
+<p>Content n&#x27;a ni compte ni connexion, et elle ne nous envoie pas votre bibliothèque, vos notes, vos évaluations ni quoi que ce soit que vous y mettez. Il n&#x27;y a pas de publicité, pas de statistiques d&#x27;utilisation de notre part, pas de rapports de plantage et aucun pistage.</p>
+<p>Votre bibliothèque vit sur votre appareil. Sur les appareils Apple, elle est aussi gardée dans votre propre compte iCloud si vous laissez la synchronisation activée. Sur Android, elle peut être incluse dans la sauvegarde de votre téléphone dans votre compte Google. Nous ne pouvons lire aucune d&#x27;entre elles.</p>
+<p>Ce qui quitte votre appareil, ce sont les questions que Content doit poser aux catalogues des autres&nbsp;: ce qu&#x27;est un film, le titre d&#x27;un livre, où une série est offerte en diffusion. Ces questions, et les deux petites tâches de notre propre service, sont décrites en détail ci-dessous.</p>
+
+<h2>Ce que nous recueillons</h2>
+<p>Nous ne gardons aucun dossier d&#x27;utilisateur. Il n&#x27;y a pas d&#x27;inscription, pas de mot de passe, et aucune base de données de personnes ou de bibliothèques. Nous n&#x27;avons aucun moyen de voir ce qu&#x27;il y a dans votre bibliothèque.</p>
+<p>Nous exploitons bel et bien un petit service, à <code>content.postalmedia.io</code>. Il s&#x27;agit de deux courts programmes hébergés par Vercel, sans base de données et sans stockage propre. Il a deux tâches, et il ne garde rien de l&#x27;une ni de l&#x27;autre&nbsp;:</p>
+<ul>
+<li><strong>Les recherches de jeux.</strong> Le catalogue de jeux que nous utilisons, IGDB, exige une clé privée qu&#x27;on ne peut pas intégrer sans risque dans une application. L&#x27;app envoie donc une recherche de jeu à notre service, qui ajoute la clé, transmet la recherche à IGDB et renvoie la réponse telle quelle. Il voit le texte de votre recherche et rien d&#x27;autre de l&#x27;app.</li>
+<li><strong>Les liens partagés.</strong> Quand vous partagez un titre, le lien mène à une page de notre service. Cette page est construite entièrement à partir de ce qui est écrit dans le lien lui-même (voir <a href="#sharing">Partager un titre</a>), et elle ne consulte rien et n&#x27;enregistre rien.</li>
+</ul>
+<p>Vercel garde un journal de chaque requête faite à notre service pendant <strong>une journée</strong>, puis le supprime. Une entrée indique l&#x27;heure, l&#x27;adresse demandée et l&#x27;identification standard du navigateur de l&#x27;appareil. Comme pour tout site Web, Vercel voit aussi l&#x27;adresse IP d&#x27;où vient la requête. Pour une recherche de jeu, les mots recherchés voyagent à l&#x27;intérieur de la requête plutôt que dans son adresse&nbsp;: ils ne sont <strong>pas</strong> dans le journal. Pour un lien partagé, l&#x27;adresse est le lien lui-même&nbsp;: le titre et le nom de l&#x27;expéditeur <strong>sont</strong> donc dans le journal pendant cette journée. Nous consultons ces journaux uniquement pour régler des problèmes du service. Nous ne nous en servons pas pour identifier qui que ce soit, et nous ne les copions ni ne les combinons jamais avec quoi que ce soit.</p>
+<p>La version Apple de l&#x27;application ne contient aucun logiciel de statistiques, de télémétrie, de rapports de plantage, d&#x27;attribution ou de publicité. Outre les cadriciels d&#x27;Apple, son seul code externe est <a href="https://github.com/SvenTiigi/YouTubePlayerKit">YouTubePlayerKit</a>, un lecteur libre pour les bandes-annonces (voir <a href="#trailers">Bandes-annonces</a>). La version Android comprend ML Kit de Google pour le numériseur, qui transmet des mesures d&#x27;utilisation à Google (voir <a href="#mlkit">ML Kit de Google</a>). Aucune des deux versions ne lit ni ne crée d&#x27;identifiant publicitaire, d&#x27;identifiant de fournisseur ou de jeton propre à l&#x27;installation.</p>
+
+<h2>Ce qui quitte votre appareil</h2>
+<h3>Les recherches</h3>
+<p>Content n&#x27;a pas de catalogue à elle. Quand vous faites une recherche, le texte que vous tapez est envoyé aux services qui en ont un, pour qu&#x27;ils puissent répondre&nbsp;:</p>
+<div style="overflow-x:auto">
+<table><thead><tr><th>Service</th><th>Exploité par</th><th>Sert pour</th><th>Ce qui est envoyé</th></tr></thead><tbody>
+<tr><td>TMDB</td><td>The Movie Database</td><td>Films, séries, personnes</td><td>Le texte de votre recherche, et notre clé d&#x27;API</td></tr>
+<tr><td>Open Library</td><td>Internet Archive</td><td>Livres, auteurs</td><td>Le texte de votre recherche, ou l&#x27;ISBN d&#x27;un livre</td></tr>
+<tr><td>IGDB, par notre service</td><td>Twitch (Amazon)</td><td>Jeux vidéo</td><td>Le texte de votre recherche</td></tr>
+<tr><td>iTunes Search</td><td>Apple</td><td>Albums, balados</td><td>Le texte de votre recherche</td></tr>
+<tr><td>Apple Music</td><td>Apple</td><td>Albums (appareils Apple, seulement si vous l&#x27;autorisez)</td><td>Le texte de votre recherche</td></tr>
+<tr><td>MusicBrainz</td><td>MetaBrainz Foundation</td><td>Albums absents des autres catalogues</td><td>Un nom d&#x27;album ou d&#x27;artiste</td></tr>
+</tbody></table>
+</div>
+<p><strong>Une seule recherche peut en joindre plusieurs à la fois.</strong> Une recherche réglée sur Tout (par défaut sur iPhone et iPad), ou l&#x27;onglet Rechercher sur Android, interroge chaque sorte de catalogue que vous avez activée. Pour n&#x27;en joindre qu&#x27;un, choisissez d&#x27;abord cette sorte, ou cherchez à partir de son étagère dans votre bibliothèque.</p>
+<p>Une recherche peut aussi être une description, comme «&nbsp;comédies des années 90&nbsp;» ou «&nbsp;films de Nolan&nbsp;». Sur les iPhone et iPad dotés d&#x27;Apple Intelligence, l&#x27;app laisse le modèle d&#x27;Apple, sur l&#x27;appareil, lire ce que vous avez tapé. Cela se passe sur l&#x27;appareil, et rien n&#x27;est envoyé à Apple pour le faire. Sur Android, l&#x27;app interprète les descriptions avec ses propres règles, aussi sur l&#x27;appareil. Dans les deux cas, ce qui est ensuite envoyé aux catalogues est une recherche ordinaire.</p>
+<p>Les anciennes fiches de jeux, enregistrées avant le passage de l&#x27;app à IGDB, peuvent encore chercher leurs détails et leurs images chez RAWG. Si le service de jeux devient indisponible, l&#x27;app se replie aussi sur RAWG pour les recherches, avec le texte de votre recherche et notre clé RAWG.</p>
+
+<h3>Ouvrir un titre</h3>
+<p>Ouvrir la fiche d&#x27;un titre envoie l&#x27;identifiant de ce titre dans le catalogue (pas le texte de votre recherche, et pas vos notes) au service d&#x27;où il vient, pour obtenir sa description, sa distribution, ses images et ses saisons. Les images sont téléchargées des serveurs d&#x27;images de ces services, ainsi que d&#x27;Apple, du Cover Art Archive, de RAWG, de YouTube et de Steam pour certaines illustrations.</p>
+<p>Pour montrer où un titre est offert en diffusion, l&#x27;app interroge TMDB, dont les renseignements sur la diffusion viennent de JustWatch. Pour créer un bouton qui ouvre le titre lui-même plutôt qu&#x27;une recherche, elle peut aussi interroger&nbsp;:</p>
+<ul>
+<li>Wikidata, exploité par la Wikimedia Foundation, avec le numéro TMDB ou IMDb du titre;</li>
+<li>les sites Web publics de Prime Video, Disney+ et Crave, avec le nom du titre;</li>
+<li>iTunes Search d&#x27;Apple, avec le nom d&#x27;une série, pour trouver sa page dans l&#x27;app Apple TV.</li>
+</ul>
+<p>Pour la musique, les liens entre services (par exemple un album d&#x27;Apple Music ouvert dans Spotify) sont établis par Odesli.</p>
+<p>Les épisodes d&#x27;un balado sont lus dans son propre fil, téléchargé directement de là où le balado est publié. Cet éditeur voit la requête, comme il la verrait venir de n&#x27;importe quelle app de balados.</p>
+
+<h3 id="trailers">Bandes-annonces</h3>
+<p>Sur iPhone, iPad et Mac, les bandes-annonces jouent dans l&#x27;app, dans le lecteur intégré de YouTube. YouTube (Google) reçoit cette requête, peut placer ses propres témoins dans le lecteur et y applique <a href="https://policies.google.com/privacy?hl=fr-CA">les règles de confidentialité de Google</a>. Sur Apple TV et Android, une bande-annonce s&#x27;ouvre plutôt dans l&#x27;app ou le site de YouTube.</p>
+
+<h3>Le numériseur</h3>
+<p>Vous pouvez photographier une couverture, un code-barres ou une étagère de dos de livres ou de boîtiers pour trouver quoi ajouter. <strong>La photo est lue sur votre appareil et n&#x27;est jamais téléversée.</strong> Sur les appareils Apple, elle est lue par le cadriciel Vision d&#x27;Apple, et sur Android par ML Kit de Google. Les deux fonctionnent entièrement sur le téléphone. Ce qui quitte l&#x27;appareil, c&#x27;est seulement ce que le numériseur a lu&nbsp;: les mots sur un dos, ou le numéro d&#x27;un code-barres. Ils sont envoyés comme des recherches ordinaires aux services ci-dessus.</p>
+
+<h3>Importer depuis d&#x27;autres apps</h3>
+<p>Quand vous importez une exportation de Sequel, Letterboxd, IMDb, Sofa, Goodreads ou Discogs, le fichier est lu sur votre appareil et n&#x27;est téléversé nulle part. Pour trouver chaque élément, l&#x27;app cherche son titre, son identifiant ou son ISBN auprès des services ci-dessus, exactement comme si vous l&#x27;aviez cherché vous-même.</p>
+
+<h3>Les rappels au retour d&#x27;une série</h3>
+<p>Si vous demandez un rappel au début de la prochaine saison d&#x27;une série, l&#x27;app vérifie de temps en temps l&#x27;horaire de cette série auprès de TMDB, y compris en arrière-plan, pour que le rappel suive la date si elle change. Chaque vérification envoie l&#x27;identifiant TMDB de la série et rien d&#x27;autre. Le rappel lui-même est programmé sur votre appareil.</p>
+
+<h3 id="sharing">Partager un titre</h3>
+<p>Un titre que vous partagez part sous forme de lien. <strong>Tout ce que le lien affiche est écrit dans le lien lui-même&nbsp;:</strong> le titre, sa sorte, son année, son identifiant dans le catalogue, l&#x27;adresse de son affiche et le nom que vous avez donné comme expéditeur. Toute personne à qui vous l&#x27;envoyez, et toute personne à qui elle le transmet, peut les lire. Ouvrir le lien charge une page de notre service qui les affiche, tout simplement. Les apps de messagerie consultent cette page pour dessiner l&#x27;aperçu. Nous ne gardons ni les liens ni aucune trace de qui a partagé quoi, à part le journal d&#x27;une journée décrit plus haut.</p>
+
+<h3>Ce que porte chaque requête</h3>
+<p>Les requêtes ci-dessus portent ce qui est décrit et rien d&#x27;autre de notre part&nbsp;: pas de compte, pas d&#x27;identifiant d&#x27;appareil, pas d&#x27;identifiant publicitaire, et rien de votre bibliothèque. Wikidata, Open Library et MusicBrainz demandent à chaque app de dire qui l&#x27;a faite. Pour eux, l&#x27;app se nomme et donne notre adresse de soutien. Comme pour toute requête à tout site Web, le service à l&#x27;autre bout voit aussi votre adresse IP et l&#x27;identification standard du navigateur de votre appareil. Chacun de ces services a sa propre politique de confidentialité, et nous ne contrôlons pas ce qu&#x27;ils font de ce qu&#x27;ils reçoivent.</p>
+
+<h3>iCloud (iPhone, iPad, Mac, Apple TV)</h3>
+<p>Si <strong>Synchroniser la bibliothèque personnelle avec iCloud</strong> est activé, votre bibliothèque, vos listes et leurs éléments sont reproduits dans <strong>votre propre base de données iCloud privée</strong>, au moyen de CloudKit d&#x27;Apple. C&#x27;est activé par défaut, et on peut le désactiver dans les Réglages sur iPhone, iPad et Mac. C&#x27;est votre compte iCloud, pas le nôtre. Apple ne donne aux développeurs aucun accès aux données iCloud privées d&#x27;une personne&nbsp;: nous ne pouvons pas les lire. Désactiver le réglage arrête complètement la reproduction, à partir de la prochaine ouverture de l&#x27;app.</p>
+<p>Les <strong>Bibliothèques partagées</strong> sont la seule fonction qui montre délibérément vos données à d&#x27;autres personnes. Quand vous en créez une et invitez quelqu&#x27;un, cette bibliothèque et ses éléments sont partagés par le partage iCloud d&#x27;Apple avec les personnes que vous invitez, et personne d&#x27;autre. Si vous avez choisi un nom d&#x27;affichage, il accompagne les éléments que vous ajoutez, pour que les membres voient qui a ajouté quoi. Votre bibliothèque personnelle, vos notes privées et vos propres évaluations ne font <strong>pas</strong> partie d&#x27;une Bibliothèque partagée. Quitter ou supprimer une Bibliothèque partagée vous en retire l&#x27;accès.</p>
+
+<h3>Votre sauvegarde Google (Android)</h3>
+<p>Si votre téléphone sauvegarde ses apps dans votre compte Google, Android inclut les données de Content (votre bibliothèque, vos listes et vos réglages) dans cette sauvegarde, pour qu&#x27;un nouveau téléphone puisse les restaurer. Cette sauvegarde appartient à votre compte Google et relève des conditions de Google. Nous n&#x27;y avons aucun accès. Vous pouvez la désactiver dans les réglages de sauvegarde de votre téléphone.</p>
+
+<h3 id="mlkit">ML Kit de Google (Android)</h3>
+<p>Sur Android, le numériseur lit les photos avec ML Kit de Google, qui fonctionne sur le téléphone. La photo et le texte qu&#x27;il y lit ne sont pas envoyés à Google. ML Kit transmet toutefois à Google des renseignements sur son fonctionnement et son utilisation&nbsp;: des renseignements sur l&#x27;appareil, sur l&#x27;app et sur la performance du numériseur, dont Google se sert pour l&#x27;entretenir et l&#x27;améliorer. Google décrit exactement ce qui est recueilli sur sa page de <a href="https://developers.google.com/ml-kit/android-data-disclosure">divulgation des données de ML Kit</a> (en anglais). Cela n&#x27;est envoyé que lorsque vous utilisez le numériseur.</p>
+
+<h3>Rien d&#x27;autre</h3>
+<p>L&#x27;app ne se rapporte à personne, ne donne pas de nouvelles et ne rend compte de rien sur votre façon de l&#x27;utiliser.</p>
+
+<h2>Ce qui reste sur votre appareil</h2>
+<p>Votre bibliothèque, vos listes, vos notes, vos évaluations, les dates où vous avez commencé et fini des choses, qui vous les a recommandées et les rappels que vous programmez sont tous stockés sur votre appareil. Les images et les détails obtenus par l&#x27;app sont mis en cache sur l&#x27;appareil, pour qu&#x27;elle fonctionne hors ligne et ne pose pas deux fois la même question.</p>
+<p>Les sauvegardes quotidiennes de l&#x27;app sont gardées <strong>sur votre appareil seulement</strong>. Elle ne les téléverse jamais chez nous ni ailleurs.</p>
+
+<h2>Les autorisations demandées</h2>
+<p>Content ne demande une autorisation qu&#x27;au moment où vous utilisez la fonction qui en a besoin, jamais au lancement. Refuser n&#x27;importe laquelle laisse le reste de l&#x27;app fonctionner.</p>
+<p>Sur iPhone, iPad et Mac&nbsp;:</p>
+<ul>
+<li><strong>Appareil photo</strong>, pour le numériseur. La photo reste sur votre appareil. Une photo que vous choisissez plutôt passe par le sélecteur de photos du système ou par Fichiers, et l&#x27;app ne voit que la photo choisie.</li>
+<li><strong>Apple Music</strong>, pour chercher dans le catalogue d&#x27;albums d&#x27;Apple. L&#x27;app ne fait que chercher. Elle ne lit ni votre bibliothèque musicale ni ce que vous écoutez.</li>
+<li><strong>Calendrier (ajout d&#x27;événements seulement)</strong>, pour qu&#x27;un rappel puisse aller dans votre calendrier. L&#x27;app peut ajouter des événements, mais ne peut pas lire ce qui s&#x27;y trouve déjà.</li>
+<li><strong>Notifications</strong>, pour qu&#x27;un rappel vous dise quand quelque chose sort ou qu&#x27;une série revient. Elles sont programmées et livrées sur votre appareil, et le texte du rappel ne le quitte jamais.</li>
+</ul>
+<p>Sur Android, l&#x27;app ne demande que les <strong>Notifications</strong>, pour les mêmes rappels. Les photos sont prises avec votre app d&#x27;appareil photo ou choisies par le sélecteur de photos du système. Les événements sont confiés à votre app de calendrier pour qu&#x27;elle les enregistre. Rien de cela ne demande d&#x27;autorisation, et l&#x27;app ne voit que la photo que vous prenez ou choisissez.</p>
+<p>Sur Apple TV, l&#x27;app vérifie quelles apps de diffusion sont installées, pour proposer d&#x27;ouvrir un titre dans une que vous avez vraiment. C&#x27;est une vérification par oui ou non contre une liste fixe de services, et rien n&#x27;en est enregistré ni envoyé.</p>
+
+<h2>Les fichiers que vous exportez</h2>
+<p>Tout ce que vous exportez est créé sur votre appareil et va où vous l&#x27;envoyez. Nous n&#x27;en recevons jamais de copie.</p>
+<ul>
+<li><strong>Les exportations CSV et PDF</strong> contiennent, pour chaque élément, le titre, la description, le genre, qui l&#x27;a recommandé, la date où vous l&#x27;avez fini et votre évaluation. Elles n&#x27;incluent délibérément <strong>pas</strong> vos notes privées.</li>
+<li><strong>Les fichiers de transfert de bibliothèque</strong> (<code>.contentlibrary</code>) et <strong>les sauvegardes</strong> servent à déplacer ou à restaurer toute votre bibliothèque, et sont complets en conséquence&nbsp;: ils incluent vos notes, vos dates et vos évaluations. Traitez-les comme une copie de votre bibliothèque, puisque c&#x27;en est une.</li>
+<li><strong>Les fichiers de liste partagée</strong> (<code>.content</code>) et les listes en texte contiennent les titres, des détails de base du catalogue et le nom que vous avez donné comme expéditeur. Ils ne contiennent ni notes, ni dates, ni évaluations.</li>
+</ul>
+
+<h2>Vos choix</h2>
+<p>Comme nous ne détenons rien sur vous, il n&#x27;y a rien de vous, de notre côté, à consulter, à corriger ou à supprimer. Ce que l&#x27;app garde, c&#x27;est à vous de le gérer. <strong>Effacer toutes les données et réinitialiser l&#x27;app</strong>, dans les Réglages, supprime tout de l&#x27;appareil, et aussi de votre iCloud si la synchronisation est activée. Supprimer l&#x27;app la retire de l&#x27;appareil. Pour toute question sur les journaux d&#x27;une journée décrits plus haut, ou sur quoi que ce soit dans cette politique, écrivez-nous.</p>
+
+<h2>Les enfants</h2>
+<p>Content s&#x27;adresse à tous les publics. Elle ne recueille sciemment de renseignements auprès de personne, de n&#x27;importe quel âge.</p>
+
+<h2>Modifications de cette politique</h2>
+<p>Quand l&#x27;application change ce qu&#x27;elle fait de l&#x27;information, cette politique change avec elle, et la date en haut est mise à jour. La version en vigueur est toujours à cette adresse.</p>
+
+<h2>Nous joindre</h2>
+<p>Les questions sur cette politique, ou sur quoi que ce soit que l&#x27;application fait de l&#x27;information, peuvent être adressées à la personne responsable de la protection des renseignements personnels chez Postal Media&nbsp;: <a href="mailto:help@postalmedia.io">help@postalmedia.io</a></p>
+<p>Postal Media est un nom commercial enregistré en Nouvelle-Écosse, au Canada.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="colophon">
+  <div class="wrap">
+    <span>© 2026 Postal Media</span>
+    <span class="spacer"></span>
+    <a href="/fr/content/">Content</a>
+    <a href="/fr/content/terms/">Conditions</a>
+    <a href="/fr/support/">Aide</a>
+    <a href="mailto:help@postalmedia.io">help@postalmedia.io</a>
+  </div>
+</footer>
+
+</body>
+</html>

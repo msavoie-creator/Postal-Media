@@ -83,10 +83,23 @@ img { max-width: 100%; height: auto; display: block; }
 .masthead nav a:hover { color: var(--fg); }
 .masthead [aria-current="page"] { color: var(--accent); }
 .masthead [aria-current="page"]:hover { color: var(--accent); }
+/* The other language, as a small outlined tag at the end of the nav. */
+.masthead nav .lang {
+  border: 1px solid var(--line); border-radius: 999px; padding: 0.05rem 0.55rem;
+  font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.08em; align-self: center;
+}
+.masthead nav .lang:hover { color: var(--fg); border-color: var(--fg-soft); }
 @media (max-width: 40rem) {
-  .masthead .wrap { gap: 1rem; }
-  .masthead nav { gap: 1rem; }
+  .masthead .wrap { gap: 0.75rem; }
+  .masthead nav { gap: 0.6rem; }
   .masthead nav a { font-size: 0.85rem; }
+  .masthead nav .lang { font-size: 0.66rem; padding: 0.05rem 0.4rem; }
+}
+/* The narrowest phones, so the language tag doesn't push the nav under the name. */
+@media (max-width: 23.5rem) {
+  .masthead .wrap { gap: 0.5rem; }
+  .masthead nav { gap: 0.5rem; }
+  .masthead nav a { font-size: 0.8rem; }
 }
 
 /* --- Type -----------------------------------------------------------------
@@ -103,6 +116,9 @@ img { max-width: 100%; height: auto; display: block; }
 }
 .display--sm { font-size: clamp(2rem, 1.3rem + 3vw, 4rem); line-height: 0.98; letter-spacing: -0.035em; }
 .display--xl { font-size: clamp(3.4rem, 1.5rem + 9.5vw, 11rem); line-height: 0.88; letter-spacing: -0.05em; }
+/* French runs longer — « recommandons » is one word — so on a phone the
+   biggest type steps down to keep the longest word inside the page. */
+@media (max-width: 30rem) { :lang(fr) .display--xl { font-size: calc(1rem + 8vw); } }
 
 .accent { color: var(--accent); }
 /* Hollow type: the outline of the word in the accent, nothing inside. */

@@ -4,9 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Content Privacy Policy · Postal Media</title>
-<meta name="description" content="What Content does with information. No account, no server of ours, no tracking.">
+<meta name="description" content="What Content does with information, on iPhone, iPad, Mac, Apple TV and Android. No account, no tracking, and nothing of yours kept by us.">
 <link rel="stylesheet" href="/assets/css/site.css">
 <link rel="icon" href="/assets/brand/content-icon.png">
+<link rel="alternate" hreflang="en" href="https://postalmedia.io/content/privacy/">
+<link rel="alternate" hreflang="fr" href="https://postalmedia.io/fr/content/privacy/">
+<link rel="alternate" hreflang="x-default" href="https://postalmedia.io/content/privacy/">
 </head>
 <body>
 
@@ -17,6 +20,7 @@
       <a href="/content/">Content</a>
       <a href="/plateau/">Plateau</a>
       <a href="/support/">Support</a>
+      <a class="lang" href="/fr/content/privacy/" lang="fr" hreflang="fr" aria-label="Français">FR</a>
     </nav>
   </div>
 </header>
@@ -27,66 +31,119 @@
       <p class="label">Content · Legal</p>
       <h1 class="display display--sm" style="margin-bottom:2rem">Privacy Policy</h1>
       <div class="doc">
-<p><strong>Last updated: 6 September 2026</strong></p>
-<p>Content is made by Postal Media. This policy describes exactly what the app does with information. It is written from an audit of the app&#x27;s own source code rather than from a template, and it is meant to be checked against the app&#x27;s behaviour.</p>
+<p><strong>Last updated: 28 September 2026</strong></p>
+<p>Content is made by Postal Media. This policy covers Content on iPhone, iPad, Mac and Apple TV, and on Android. It describes exactly what the app does with information. It was written from an audit of the app&#x27;s own source code rather than from a template, and it is meant to be checked against the app&#x27;s behaviour. Where the two versions differ, it says so.</p>
+
 <h2>The short version</h2>
-<p>Content has no account, no login, and no server of ours. We do not receive your library, your notes, your ratings, or anything else you put into the app. There is no analytics, no crash reporting, no advertising, and no tracking of any kind. The app contains no third-party code at all.</p>
-<p>Your library lives on your device, and in your own iCloud account if you leave syncing on. We cannot read either.</p>
-<p>The app does have to ask other people&#x27;s catalogues what a film or a book is. That is the one thing that leaves your device, and it is described in full below.</p>
+<p>Content has no account and no login, and it does not send us your library, your notes, your ratings, or anything else you put into it. There is no advertising, no analytics of ours, no crash reporting, and no tracking.</p>
+<p>Your library lives on your device. On Apple devices it is also kept in your own iCloud account if you leave syncing on. On Android it may be included in your phone&#x27;s own backup to your Google account. We cannot read any of these.</p>
+<p>What does leave your device is the questions Content has to ask other people&#x27;s catalogues, such as what a film is, what a book is called, or where a show is streaming. Those questions, and the two small jobs our own service does, are described in full below.</p>
+
 <h2>What we collect</h2>
-<p>Nothing.</p>
-<p>We operate no server, no database and no API. There is no sign-up, no password, and no user record anywhere. We have no way to identify you and no way to see what is in your library.</p>
-<p>The app contains no analytics, telemetry, crash-reporting, attribution or advertising software, and no third-party code of any kind. It is built entirely from Apple&#x27;s own frameworks. It never reads or creates an advertising identifier, a vendor identifier, or any per-install token.</p>
+<p>We keep no user records. There is no sign-up, no password, and no database of people or libraries. We have no way to see what is in your library.</p>
+<p>We do run one small service, at <code>content.postalmedia.io</code>. It is a pair of short programs hosted by Vercel, with no database and no storage of its own. It has two jobs, and it keeps nothing from either of them:</p>
+<ul>
+<li><strong>Game searches.</strong> The game catalogue we use, IGDB, requires a private key that cannot safely be shipped inside an app. So the app sends a game search to our service, which adds the key, passes the search to IGDB and returns the answer unchanged. It sees your search text and nothing else from the app.</li>
+<li><strong>Shared links.</strong> When you share a title, the link points to a page on our service. That page is built entirely from what is written in the link itself (see <a href="#sharing">Sharing a title</a>), and it looks nothing up and saves nothing.</li>
+</ul>
+<p>Vercel keeps a log of each request to our service for <strong>one day</strong>, and then deletes it. An entry records the time, the address that was asked for, and the device&#x27;s standard browser identification. As with any website, Vercel also sees the IP address the request came from. For a game search, the words you searched for travel inside the request rather than in its address, so they are <strong>not</strong> in the log. For a shared link, the address is the link itself, so the title and the sender&#x27;s name <strong>are</strong> in the log for that day. We look at these logs only to fix problems with the service. We do not use them to identify anyone, and we never copy them or combine them with anything else.</p>
+<p>The Apple version of the app contains no analytics, telemetry, crash-reporting, attribution or advertising software. Apart from Apple&#x27;s own frameworks, its only outside code is <a href="https://github.com/SvenTiigi/YouTubePlayerKit">YouTubePlayerKit</a>, an open-source player for trailers (see <a href="#trailers">Trailers</a>). The Android version includes Google&#x27;s ML Kit for the scanner, which reports usage metrics to Google (see <a href="#mlkit">Google ML Kit</a>). Neither version reads or creates an advertising identifier, a vendor identifier, or any per-install token.</p>
+
 <h2>What leaves your device</h2>
 <h3>Searches</h3>
 <p>Content does not hold a catalogue of its own. When you search, the text you type is sent to the services that do, so they can answer:</p>
-<table><thead><tr><th>Service</th><th>Who runs it</th><th>What is sent</th></tr></thead><tbody>
-<tr><td>TMDB</td><td>The Movie Database</td><td>Your search text, and our API key</td></tr>
-<tr><td>Open Library</td><td>Internet Archive</td><td>Your search text</td></tr>
-<tr><td>iTunes Search</td><td>Apple</td><td>Your search text</td></tr>
-<tr><td>RAWG</td><td>RAWG</td><td>Your search text, and our API key</td></tr>
-<tr><td>Apple Music</td><td>Apple</td><td>Your search text (only after you allow it)</td></tr>
+<div style="overflow-x:auto">
+<table><thead><tr><th>Service</th><th>Who runs it</th><th>Used for</th><th>What is sent</th></tr></thead><tbody>
+<tr><td>TMDB</td><td>The Movie Database</td><td>Films, TV, people</td><td>Your search text, and our API key</td></tr>
+<tr><td>Open Library</td><td>Internet Archive</td><td>Books, authors</td><td>Your search text, or a book&#x27;s ISBN</td></tr>
+<tr><td>IGDB, through our service</td><td>Twitch (Amazon)</td><td>Video games</td><td>Your search text</td></tr>
+<tr><td>iTunes Search</td><td>Apple</td><td>Albums, podcasts</td><td>Your search text</td></tr>
+<tr><td>Apple Music</td><td>Apple</td><td>Albums (Apple devices, only after you allow it)</td><td>Your search text</td></tr>
+<tr><td>MusicBrainz</td><td>MetaBrainz Foundation</td><td>Albums the other catalogues lack</td><td>An album or artist name</td></tr>
 </tbody></table>
-<p><strong>One search can reach several of these at once.</strong> The app&#x27;s default search category is &quot;All&quot;, which asks every enabled provider in parallel. If you want a search to reach only one service, choose that category first.</p>
-<p>These requests carry your search text and nothing else we add: no account, no device identifier, no advertising identifier, and none of your library. As with any request to any website, the service on the other end will also see your IP address and your device&#x27;s standard user-agent. Each of those services has its own privacy policy, and we do not control what they do with what they receive.</p>
-<p>Opening an item&#x27;s detail screen sends that item&#x27;s catalogue ID, not your search text and not your notes, to the service the item came from, to fetch its description, cast, cover art and streaming availability. Cover images are downloaded from those services&#x27; image servers.</p>
-<p>Two smaller ones: album artwork lookups go to MusicBrainz and the Cover Art Archive (the app identifies itself with an app name and contact address, as MusicBrainz asks), and cross-service music links are resolved through Odesli.</p>
-<h3>iCloud</h3>
-<p>If <strong>Sync Personal Library to iCloud</strong> is on (it is on by default, and can be turned off in Settings on iPhone, iPad and Mac), your libraries, lists and their items are mirrored to <strong>your own private iCloud database</strong> using Apple&#x27;s CloudKit. This is your iCloud account, not ours. We have no access to it; Apple gives developers no read access to a user&#x27;s private CloudKit data. Turning the setting off stops the mirroring entirely (it takes effect the next time the app launches).</p>
-<p><strong>Shared Libraries</strong> are different, and the only feature that deliberately shows your data to another person. When you create one and invite someone, that library and its items are shared through Apple&#x27;s CloudKit sharing with the people you invite, and with nobody else. If you have set a display name in Settings, it travels with items you add so other members can see who added what. Your personal library, your private notes and your own star ratings are <strong>not</strong> part of a Shared Library; they stay yours. Leaving or deleting a shared library removes your access to it.</p>
-<h3>Nothing else</h3>
-<p>Nothing goes to us, because there is nowhere for it to go: there is no server of ours for the app to talk to. It does not phone home, check in, or report on how you use it.</p>
-<h2>What stays on your device</h2>
-<p>Your library, your lists, your notes, your ratings, your reading and watching dates, and any reminders you set are stored on your device using Apple&#x27;s SwiftData. Cover images and the descriptions the app has fetched are cached locally so the app works offline and does not re-ask the same question.</p>
-<p>Daily backups are kept <strong>on your device only</strong>. They are never uploaded to us or anywhere else.</p>
-<h2>Permissions the app asks for</h2>
-<p>Content asks for three things, always in the moment you use the feature and never at launch. Refusing any of them leaves the rest of the app working.</p>
+</div>
+<p><strong>One search can reach several of these at once.</strong> A search set to All (the default on iPhone and iPad), or the Search tab on Android, asks every kind of catalogue you have switched on. To reach only one, choose that kind first, or search from its shelf in your library.</p>
+<p>A search can also be a description, such as &quot;90s comedies&quot; or &quot;films by Nolan&quot;. On iPhones and iPads with Apple Intelligence, the app lets Apple&#x27;s on-device model read what you typed. That happens on the device, and nothing is sent to Apple for it. On Android, the app interprets descriptions with its own rules, also on the device. Either way, what is then sent to the catalogues is an ordinary search.</p>
+<p>Older game entries, saved before the app moved to IGDB, may still fetch their details and images from RAWG. If the game service is ever unavailable, the app falls back to RAWG for searches too, with your search text and our RAWG key.</p>
+
+<h3>Opening a title</h3>
+<p>Opening a title&#x27;s page sends that title&#x27;s catalogue ID (not your search text, and not your notes) to the service it came from, to fetch its description, cast, artwork and seasons. Pictures are downloaded from those services&#x27; image servers, and from Apple, the Cover Art Archive, RAWG, YouTube and Steam for some artwork.</p>
+<p>To show where something is streaming, the app asks TMDB, whose streaming information comes from JustWatch. To make a button that opens the title itself rather than a search, it may also ask:</p>
 <ul>
-<li><strong>Apple Music</strong>, so you can search Apple&#x27;s album catalogue. The app only</li>
-<p>  ever searches. It does not read your music library or what you listen to.</p>
-<li><strong>Calendar (write only)</strong>, so a reminder you set can be added to your</li>
-<p>  calendar. The app can only add events. It cannot read what is already in   your calendar.</p>
-<li><strong>Notifications</strong>, so a reminder can tell you when something is out.</li>
-<p>  These are scheduled and delivered on your device; the reminder text never   leaves it.</p>
+<li>Wikidata, run by the Wikimedia Foundation, with the title&#x27;s TMDB or IMDb number.</li>
+<li>The public websites of Prime Video, Disney+ and Crave, with the title&#x27;s name.</li>
+<li>Apple&#x27;s iTunes Search, with a show&#x27;s name, to find its page in the Apple TV app.</li>
 </ul>
-<p>On Apple TV, the app also checks which streaming apps are installed on the device, so it can offer to open a title in one you actually have. This is a yes/no check against a fixed list of streaming services. Nothing about it is recorded or transmitted.</p>
+<p>For music, links between services (such as an Apple Music album opened in Spotify) are resolved through Odesli.</p>
+<p>A podcast&#x27;s episodes are read from its own feed, which is downloaded directly from wherever the podcast is published. That publisher sees the request, as it would from any podcast app.</p>
+
+<h3 id="trailers">Trailers</h3>
+<p>On iPhone, iPad and Mac, trailers play inside the app in YouTube&#x27;s own embedded player. YouTube (Google) receives that request, may set its own cookies inside the player, and applies <a href="https://policies.google.com/privacy">Google&#x27;s privacy policy</a> to it. On Apple TV and Android, a trailer opens in the YouTube app or website instead.</p>
+
+<h3>The scanner</h3>
+<p>You can photograph a cover, a barcode or a shelf of spines to find what to add. <strong>The photo is read on your device and never uploaded.</strong> On Apple devices it is read by Apple&#x27;s Vision framework, and on Android by Google&#x27;s ML Kit. Both run entirely on the phone. What leaves the device is only what the scanner read: the words on a spine, or a barcode&#x27;s number. Those are sent as ordinary searches to the services above.</p>
+
+<h3>Importing from other apps</h3>
+<p>When you import an export from Sequel, Letterboxd, IMDb, Sofa, Goodreads or Discogs, the file is read on your device and is not uploaded anywhere. To find each entry, the app looks up its title, its ID or its ISBN with the services above, exactly as if you had searched for it.</p>
+
+<h3>Reminders when a show comes back</h3>
+<p>If you ask to be reminded when a show&#x27;s next season starts, the app checks that show&#x27;s schedule with TMDB now and then, including in the background, so the reminder can move when the date does. Each check sends the show&#x27;s TMDB ID and nothing else. The reminder itself is scheduled on your device.</p>
+
+<h3 id="sharing">Sharing a title</h3>
+<p>A title you share goes out as a link. <strong>Everything the link shows is written into the link itself:</strong> the title, its kind, its year, its catalogue ID, the address of its poster, and the name you gave as the sender. Anyone you send it to, and anyone they pass it on to, can read those. Opening the link loads a page from our service that simply displays them. Messaging apps fetch that page to draw the preview card. We do not store links or keep a record of who shared what, beyond the one-day log described above.</p>
+
+<h3>What every request carries</h3>
+<p>The requests above carry what is described and nothing else we add: no account, no device identifier, no advertising identifier, and none of your library. Wikidata, Open Library and MusicBrainz ask every app to say who made it. For them, the app names itself and gives our support address. As with any request to any website, the service on the other end also sees your IP address and your device&#x27;s standard browser identification. Each of these services has its own privacy policy, and we do not control what they do with what they receive.</p>
+
+<h3>iCloud (iPhone, iPad, Mac, Apple TV)</h3>
+<p>If <strong>Sync Personal Library to iCloud</strong> is on, your library, lists and their items are mirrored to <strong>your own private iCloud database</strong> using Apple&#x27;s CloudKit. It is on by default, and can be turned off in Settings on iPhone, iPad and Mac. This is your iCloud account, not ours. Apple gives developers no access to a person&#x27;s private iCloud data, so we cannot read it. Turning the setting off stops the mirroring entirely, from the next time the app is opened.</p>
+<p><strong>Shared Libraries</strong> are the only feature that deliberately shows your data to other people. When you create one and invite someone, that library and its items are shared through Apple&#x27;s iCloud sharing with the people you invite, and with nobody else. If you have set a display name, it goes with the items you add, so members can see who added what. Your personal library, your private notes and your own star ratings are <strong>not</strong> part of a Shared Library. Leaving or deleting a Shared Library removes your access to it.</p>
+
+<h3>Your Google backup (Android)</h3>
+<p>If your phone backs up its apps to your Google account, Android includes Content&#x27;s data (your library, lists and settings) in that backup, so a new phone can restore it. That backup belongs to your Google account and is handled under Google&#x27;s terms. We have no access to it. You can turn it off in your phone&#x27;s own backup settings.</p>
+
+<h3 id="mlkit">Google ML Kit (Android)</h3>
+<p>The Android scanner reads photos with Google&#x27;s ML Kit, which runs on the phone. The photo and the text it reads are not sent to Google. ML Kit does report to Google how it is performing and being used: information about the device, the app and the scanner&#x27;s performance, which Google uses to maintain and improve it. Google describes exactly what is collected on its <a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit data disclosure</a> page. This is sent only when you use the scanner.</p>
+
+<h3>Nothing else</h3>
+<p>The app does not phone home, check in, or report on how you use it.</p>
+
+<h2>What stays on your device</h2>
+<p>Your library, lists, notes, ratings, the dates you started and finished things, who recommended them, and any reminders you set are all stored on your device. Pictures and the details the app has fetched are cached on the device, so it works offline and does not ask the same question twice.</p>
+<p>The app&#x27;s daily backups are kept <strong>on your device only</strong>. It never uploads them to us or anywhere else.</p>
+
+<h2>Permissions the app asks for</h2>
+<p>Content asks for permissions only when you use the feature that needs one, never at launch. Refusing any of them leaves the rest of the app working.</p>
+<p>On iPhone, iPad and Mac:</p>
+<ul>
+<li><strong>Camera</strong>, for the scanner. The photo stays on your device. A photo you choose instead comes through the system&#x27;s own photo picker or from Files, and the app sees only the photo you pick.</li>
+<li><strong>Apple Music</strong>, so you can search Apple&#x27;s album catalogue. The app only ever searches. It does not read your music library or what you listen to.</li>
+<li><strong>Calendar (add events only)</strong>, so a reminder you set can go into your calendar. The app can add events, but it cannot read what is already in your calendar.</li>
+<li><strong>Notifications</strong>, so a reminder can tell you when something is out or a show is back. These are scheduled and delivered on your device, and the reminder text never leaves it.</li>
+</ul>
+<p>On Android, the app asks only for <strong>Notifications</strong>, for the same reminders. Photos are taken with your camera app or chosen through the system&#x27;s photo picker. Calendar events are handed to your calendar app to save. Neither needs a permission, and the app sees only the one photo you take or pick.</p>
+<p>On Apple TV, the app checks which streaming apps are installed, so it can offer to open a title in one you actually have. This is a yes-or-no check against a fixed list of streaming services, and nothing about it is recorded or sent anywhere.</p>
+
 <h2>Files you export</h2>
 <p>Everything you export is created on your device and goes wherever you send it. We never receive a copy.</p>
 <ul>
-<li><strong>CSV and PDF exports</strong> contain, for each item: title, description,</li>
-<p>  genre, who recommended it, the date you finished it, and your star   rating. They deliberately <strong>do not</strong> include your private notes.</p>
-<li><strong>Library transfer files</strong> (<code>.contentlibrary</code>) are meant to move your</li>
-<p>  whole library to another device and are correspondingly complete: they   do include your notes, dates and ratings. Treat one like a copy of your   library, because that is what it is.</p>
-<li><strong>Shared list files</strong> (<code>.content</code>) and plain-text lists contain titles and</li>
-<p>  basic catalogue details only: no notes, no dates, no ratings.</p>
+<li><strong>CSV and PDF exports</strong> contain each item&#x27;s title, description, genre, who recommended it, the date you finished it, and your star rating. They deliberately <strong>do not</strong> include your private notes.</li>
+<li><strong>Library transfer files</strong> (<code>.contentlibrary</code>) and <strong>backups</strong> are meant to move or restore your whole library, and are complete to match: they include your notes, dates and ratings. Treat one as a copy of your library, because that is what it is.</li>
+<li><strong>Shared list files</strong> (<code>.content</code>) and plain-text lists contain titles and basic catalogue details, and the name you gave as the sender. They have no notes, dates or ratings.</li>
 </ul>
+
+<h2>Your choices</h2>
+<p>Because we hold nothing about you, there is nothing of yours on our side to request, correct or delete. What the app keeps is yours to manage. <strong>Erase All Data and Reset App</strong> in Settings removes everything from the device, and from your iCloud too if syncing is on. Deleting the app removes it from the device. If you have a question about the one-day logs described above, or anything else in this policy, write to us.</p>
+
 <h2>Children</h2>
-<p>Content is a general-audience app. It does not knowingly collect anything from anyone, of any age, because it does not collect anything at all.</p>
+<p>Content is a general-audience app. It does not knowingly collect information from anyone, of any age.</p>
+
 <h2>Changes to this policy</h2>
-<p>If this policy changes, the date at the top changes with it, and the current version will always be at the URL where you found this one.</p>
+<p>When the app changes what it does with information, this policy changes with it and the date at the top moves. The current version is always at this address.</p>
+
 <h2>Contact</h2>
-<p>Questions about this policy, or about anything the app does with information: <strong>help@postalmedia.io</strong></p>
-<p>Postal Media</p>
+<p>Questions about this policy, or about anything the app does with information, can go to the person responsible for privacy at Postal Media: <a href="mailto:help@postalmedia.io">help@postalmedia.io</a></p>
+<p>Postal Media is a business name registered in Nova Scotia, Canada.</p>
       </div>
     </div>
   </section>
@@ -97,6 +154,7 @@
     <span>© 2026 Postal Media</span>
     <span class="spacer"></span>
     <a href="/content/">Content</a>
+    <a href="/content/terms/">Terms</a>
     <a href="/support/">Support</a>
     <a href="mailto:help@postalmedia.io">help@postalmedia.io</a>
   </div>
