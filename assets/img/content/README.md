@@ -1,6 +1,7 @@
-# Pictures on the Content page
+# Pictures on the Content pages
 
-- The films, books, shows, game, album and podcast are made up, and so are their posters. They were drawn for this page, so nobody else's artwork is on it. The one exception is `appletv.webp`, made smaller from `../appletv.png`, an earlier screenshot.
-- `gather`, `spare`, `prev`, `player` and `story` are the Android app itself, showing those made-up titles.
-- The lettering on the posters is set in typefaces from the SIL Open Font License.
-- `en/` and `fr/` hold the same pictures in each language.
+- `covers/` holds real covers, 400 pixels wide: films and shows from TMDB, books, albums and podcasts from Apple, games from IGDB. They belong to their owners, and every page credits the sources at the foot. A name ending in `-fr`, or starting with `fr-`, is the cover used on the French pages.
+- `en/` and `fr/` hold the app's own screens in each language. They were taken from the Android app; iPhone ones can replace them under the same names.
+- `en/words.webp` and `fr/words.webp` show books in the public domain: Pride and Prejudice, and Vingt mille lieues sous les mers.
+- `share.jpg` is the picture a link to the page shows when it's sent to somebody.
+- The font in `../../fonts/` is Inter, under the SIL Open Font License beside it.

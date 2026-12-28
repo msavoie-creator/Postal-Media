@@ -1,288 +1,41 @@
 <!doctype html>
-<html lang="en" data-world="content">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Content · Postal Media</title>
-<meta name="description" content="Movies, TV, books, music, podcasts and games on one shelf. Who told you about it, where you stopped, and what fits in the time you have. With a podcast player built in, and no account.">
-<link rel="stylesheet" href="/assets/css/site.css">
-<link rel="stylesheet" href="/assets/css/content.css">
+<title>Content: everything you want to watch, read, hear and play</title>
+<meta name="description" content="Movies, shows, books, music, podcasts and games in one place, with the friends who told you about them. No algorithms, no ads, no fees.">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/brand/content-icon.png">
-<meta property="og:title" content="Content: your media, your way">
-<meta property="og:description" content="Everything you mean to watch, read, hear and play, on one shelf.">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/content.css">
+<meta property="og:title" content="Content: everything you want to watch, read, hear and play">
+<meta property="og:description" content="Movies, shows, books, music, podcasts and games in one place, with the friends who told you about them. No algorithms, no ads, no fees.">
+<meta property="og:type" content="website">
 <meta property="og:url" content="https://postalmedia.io/content/">
+<meta property="og:image" content="https://postalmedia.io/assets/img/content/en/share.jpg">
 <link rel="alternate" hreflang="en" href="https://postalmedia.io/content/">
 <link rel="alternate" hreflang="fr" href="https://postalmedia.io/fr/content/">
 <link rel="alternate" hreflang="x-default" href="https://postalmedia.io/content/">
 </head>
-<body class="content-page">
-
-<header class="masthead">
-  <div class="wrap">
-    <a class="home" href="/">Postal Media</a>
-    <nav>
-      <a href="/content/" aria-current="page">Content</a>
-      <a href="/plateau/">Plateau</a>
-      <a href="/support/">Support</a>
-      <a class="lang" href="/fr/content/" lang="fr" hreflang="fr" aria-label="Français">FR</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-
-  <section class="open">
-    <div class="wrap">
-      <div class="top">
-        <h1>Your media.<br>Your way.</h1>
-        <div>
-          <p class="say">Everything you mean to watch, read, hear and play, on one shelf. Who told you about it, where you stopped, and what to put on tonight.</p>
-          <div class="actions">
-          <!-- Release day: take the TestFlight button out and these two in.
-          <a class="btn" href="https://apps.apple.com/app/idAPP_ID">Get it on the App Store</a>
-          <a class="btn btn--ghost" href="https://play.google.com/store/apps/details?id=io.postalmedia.content">Get it on Google Play</a> -->
-          <a class="btn" href="/support/">Join the TestFlight</a>
-          </div>
-          <p class="where">For iPhone, iPad, Mac, Apple TV and Apple Watch. Android is on its way.</p>
-        </div>
-      </div>
-
-      <div class="shelf">
-        <div class="shelf__bar" hidden>
-          <p class="shelf__name"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="9" width="11" height="15.5" rx="2" transform="rotate(-8 9 17)"/><path d="M12 8.6l7.4-1.1a2 2 0 0 1 2.3 1.7l1.5 10.2"/><path d="M14.5 21.5L25 11" stroke-width="2.6"/><path d="M25.2 3.2v3.6M23.4 5h3.6" stroke-width="1.7"/></svg> Auto Stack</p>
-          <div class="shelf__by" role="group" aria-label="Stack the shelf by">
-            <button type="button" data-by="all" aria-pressed="true">Off</button>
-            <button type="button" data-by="series" aria-pressed="false">Series</button>
-            <button type="button" data-by="genre" aria-pressed="false">Genre</button>
-            <button type="button" data-by="decade" aria-pressed="false">Decade</button>
-            <button type="button" data-by="who" aria-pressed="false">Who told you</button>
-          </div>
-          <button type="button" class="shelf__back" hidden>Fold it back up</button>
-        </div>
-        <ul class="shelf__room" data-count="# films">
-        <li data-genre="Science fiction" data-decade="1970s" data-who="Sam" data-series="Moon Motel"><img src="/assets/img/content/en/moon1.webp" alt="Moon Motel" width="400" height="600"></li>
-        <li data-genre="Mystery" data-decade="1970s" data-who="Dad"><img src="/assets/img/content/en/goose.webp" alt="Seven Suspects and a Goose" width="400" height="600"></li>
-        <li data-genre="Fantasy" data-decade="2000s" data-who="Priya" data-series="The Salt Crown"><img src="/assets/img/content/en/salt1.webp" alt="The Salt Crown" width="400" height="600"></li>
-        <li data-genre="Comedy" data-decade="2000s" data-who="Maya"><img src="/assets/img/content/en/goalie.webp" alt="Goalie in Love" width="400" height="600"></li>
-        <li data-genre="Documentary" data-decade="2020s" data-who="Sam"><img src="/assets/img/content/en/bridges.webp" alt="Bridges I Have Known" width="400" height="600"></li>
-        <li data-genre="Science fiction" data-decade="1980s" data-who="Sam" data-series="Moon Motel"><img src="/assets/img/content/en/moon2.webp" alt="Moon Motel 2: Late Checkout" width="400" height="600"></li>
-        <li data-genre="Documentary" data-decade="2010s" data-who="Dad"><img src="/assets/img/content/en/moss.webp" alt="The Secret Life of Moss" width="400" height="600"></li>
-        <li data-genre="Mystery" data-decade="1980s" data-who="Dad"><img src="/assets/img/content/en/body.webp" alt="Who Moved the Body?" width="400" height="600"></li>
-        <li data-genre="Fantasy" data-decade="2000s" data-who="Priya" data-series="The Salt Crown"><img src="/assets/img/content/en/salt2.webp" alt="The Salt Crown: High Tide" width="400" height="600"></li>
-        <li data-genre="Comedy" data-decade="2010s" data-who="Maya"><img src="/assets/img/content/en/casserole.webp" alt="Big Casserole" width="400" height="600"></li>
-        <li data-genre="Science fiction" data-decade="1980s" data-who="Priya" data-series="Moon Motel"><img src="/assets/img/content/en/moon3.webp" alt="Moon Motel 3: No Vacancy" width="400" height="600"></li>
-        <li data-genre="Mystery" data-decade="2010s" data-who="Maya"><img src="/assets/img/content/en/harbour.webp" alt="Harbour Lights Out" width="400" height="600"></li>
-        </ul>
-        <p class="shelf__about">That’s Auto Stack, more or less as it is in the app: pick what a shelf goes by and it tidies itself. Press a stack to open it. Books stack by author, albums by artist, games by console. Or make your own, and call it Rainy Sunday.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>Get it out of your head.</h2>
-      <p class="say">Movies, TV, books, music, podcasts and games all go in one place, and there’s hardly any typing. Point your phone at a bookcase and it reads the spines.</p>
-      <figure class="spines"><img src="/assets/img/content/en/spines.webp" alt="A shelf of books and discs with a tick on every spine the app has read" width="1600" height="760" loading="lazy"></figure>
-      <div class="beside" style="margin-top:clamp(3.5rem,8vw,7rem)">
-        <div>
-          <p class="say">Or paste the address of an article. “Nine films to get you through January” turns into nine films, found and ticked, ready to add.</p>
-          <dl class="does does--two">
-            <div><dt>From another app</dt><dd>Bring your history from Letterboxd, Goodreads, IMDb, Sofa, Sequel, Discogs, Netflix, and the podcast app you use now.</dd></div>
-            <div><dt>From what you watch on</dt><dd>Connect Plex, Jellyfin, Emby, Trakt or Simkl, and what you finish there gets ticked off here.</dd></div>
-            <div><dt>From anywhere else</dt><dd>Share a link from any app and it lands on the right shelf.</dd></div>
-            <div><dt>A whole saga at once</dt><dd>Every Best Picture, AFI’s top hundred, Bond, Ghibli, the Marvel films in either order.</dd></div>
-          </dl>
-        </div>
-        <div class="beside__pic"><div class="phone"><img src="/assets/img/content/en/gather.webp" alt="An article’s list of films, found and ticked in Content" width="1179" height="2556" loading="lazy"></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="told">
-    <div class="wrap">
-      <div class="beside">
-        <div>
-          <h2>Remember who told you.</h2>
-          <p class="say">Every title can carry the name of the person who recommended it. When you finish, let them know in one tap. Thank them. Or blame them.</p>
-          <p class="say">After a few, you can see whose picks you should really be listening to.</p>
-          <button type="button" class="btn" data-shelf="who" hidden>Stack the shelf by who told you</button>
-        </div>
-        <ul class="told__list">
-          <li><img src="/assets/img/content/en/goose.webp" alt="" width="400" height="600" loading="lazy"><span>Seven Suspects and a Goose<small>Dad. You loved it.</small></span></li>
-          <li><img src="/assets/img/content/en/goalie.webp" alt="" width="400" height="600" loading="lazy"><span>Goalie in Love<small>Maya. Still to watch.</small></span></li>
-          <li><img src="/assets/img/content/en/bridges.webp" alt="" width="400" height="600" loading="lazy"><span>Bridges I Have Known<small>Sam. Two stars. You had words.</small></span></li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="beside beside--flip">
-        <div>
-          <h2>Forty-five minutes? Here.</h2>
-          <p class="say">Say how long you have and Content picks something that fits, from what you already wanted: an episode, a few chapters, an album, the end of a podcast.</p>
-          <dl class="does does--two">
-            <div><dt>Up Next</dt><dd>The next episode of everything you’re partway through, and whatever you’ve queued yourself.</dd></div>
-            <div><dt>Where to watch</dt><dd>Every title opens in the service that has it. See which of yours is pulling its weight.</dd></div>
-          </dl>
-        </div>
-        <div class="beside__pic"><div class="phone"><img src="/assets/img/content/en/spare.webp" alt="Content picking something that fits in 45 minutes" width="1179" height="2556" loading="lazy"></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="beside">
-        <div>
-          <h2>Now, where were we?</h2>
-          <p class="say">Come back to a show after five months and Previously On walks you up to the episode you stopped on. Not one line further.</p>
-          <dl class="does does--two">
-            <div><dt>Recaps</dt><dd>Before a new season or a sequel, a video that goes over the last one, picked to stop where it did.</dd></div>
-            <div><dt>When it’s back</dt><dd>Know the day the next season starts, and the day the film you’re waiting for comes out.</dd></div>
-            <div><dt>Your page</dt><dd>Where you are in each book, and how far you got this week.</dd></div>
-            <div><dt>Put it down</dt><dd>On hold, or not finishing it. No hard feelings, and it stops asking.</dd></div>
-          </dl>
-        </div>
-        <div class="beside__pic"><div class="phone"><img src="/assets/img/content/en/prev.webp" alt="Previously On, for a show left five months ago" width="1179" height="2556" loading="lazy"></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="beside beside--flip">
-        <div>
-          <h2>It’s a whole podcast player, too.</h2>
-          <p class="say">Your shows, their downloads and one queue, a tap away from everything else you’re into.</p>
-          <dl class="does does--two">
-            <div><dt>Easy on the ears</dt><dd>Voice Boost evens out the voices. Trim Silence closes up the pauses. Any speed you like, for each show.</dd></div>
-            <div><dt>Skips the ads</dt><dd>It finds them in the transcript and jumps past them, if you ask it to.</dd></div>
-            <div><dt>Written down</dt><dd>Transcripts you can read along with, made on your phone if the show has none.</dd></div>
-            <div><dt>Send the good part</dt><dd>Cut a clip and send it as a video or just the sound. Or send a link that starts right there.</dd></div>
-            <div><dt>In the car, on your wrist</dt><dd>CarPlay and Android Auto. On Apple Watch, leave the phone at home.</dd></div>
-            <div><dt>Yours to take away</dt><dd>Come over from Overcast, Pocket Casts or any other, and take it all with you if you ever leave.</dd></div>
-          </dl>
-        </div>
-        <div class="beside__pic"><div class="phone"><img src="/assets/img/content/en/player.webp" alt="The podcast player in Content" width="1179" height="2556" loading="lazy"></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="beside">
-        <div>
-          <h2>The book, the film, the game, the other film.</h2>
-          <p class="say">The Whole Story puts everything made from the same place on one page, and counts how much of it you’ve finished.</p>
-          <dl class="does does--two">
-            <div><dt>The people behind it</dt><dd>Follow a director, an author, an actor or a band, and hear when they have something new.</dd></div>
-            <div><dt>Your own numbers</dt><dd>Goals for the year if you want them, and in December, the year you had.</dd></div>
-          </dl>
-        </div>
-        <div class="beside__pic"><div class="phone"><img src="/assets/img/content/en/story.webp" alt="The Whole Story: a book, two films and a game, with two finished" width="1179" height="2556" loading="lazy"></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>Share a shelf. Keep the secrets.</h2>
-      <p class="say">Start a library with whoever you watch things with. Everybody adds to it, and your own library stays yours.</p>
-      <dl class="does does--two">
-            <div><dt>No spoilers</dt><dd>Leave a note on an episode. It stays locked until the other person has seen it.</dd></div>
-            <div><dt>They went ahead without you</dt><dd>You’ll hear about it, and how many episodes you have to catch up.</dd></div>
-            <div><dt>Can’t agree</dt><dd>Put it to a vote, and let the shelf decide movie night.</dd></div>
-            <div><dt>Stacks for everyone</dt><dd>A shared stack for the trip, the holidays, or the kids.</dd></div>
-          </dl>
-    </div>
-  </section>
-
-  <section class="screens">
-    <div class="wrap">
-      <h2>Every screen you own.</h2>
-      <p class="say">Add it on the train, find it on the television. iPhone, iPad, Mac, Apple TV and Apple Watch keep in step through your own iCloud, right down to the minute you paused.</p>
-      <img src="/assets/img/content/appletv.webp" alt="Content on Apple TV" width="1920" height="1080" loading="lazy">
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>Nobody’s business but yours.</h2>
-      <p class="say">No account. No ads. Nothing counting what you tap. Your library is on your devices and in your own iCloud, and we can’t see it.</p>
-      <p class="say">Any AI is on your device: it reads spines and writes transcripts right there, and nothing of yours trains anything. One switch turns all of it off.</p>
-      <p style="margin-top:1.75rem"><a class="btn btn--ghost" href="/content/privacy/">Read the privacy policy</a></p>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <h2>What some of it needs</h2>
-      <p class="say">Content runs on iOS 18, iPadOS 18, macOS 14, tvOS 18 and watchOS 10 or later, and on Android 8 or later. A few things ask for more, and if your device can’t do one, you won’t be shown it.</p>
-      <table class="needs">
-        <tr><th scope="row">Transcripts made on your device, and skipping ads in shows without their own</th><td>iOS 26 or macOS 26. On Android, a phone that has Google’s on-device speech model.</td></tr>
-        <tr><th scope="row">Finding a title from what your camera sees, with Visual Intelligence</th><td>An iPhone with Apple Intelligence and iOS 26.</td></tr>
-        <tr><th scope="row">Shared libraries, and keeping devices in step</th><td>Apple devices signed in to iCloud. On Android, a file moves your library over.</td></tr>
-        <tr><th scope="row">Playing albums in the app</th><td>An Apple device and an Apple Music subscription. Elsewhere, albums open in your music app.</td></tr>
-        <tr><th scope="row">Listening without your phone</th><td>An Apple Watch.</td></tr>
-      </table>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <div class="note">
-        <h2>One List to Rule Them All</h2>
-        <p>
-          I made this app because I often feel overwhelmed when trying to figure out
-          what I want to do next. Every app has its own list, and none of them talk to
-          each other. We have Netflix, Amazon Prime, Paramount+, Disney+, Apple TV, not
-          to mention Goodreads and the different games lists on PlayStation, Xbox,
-          Nintendo and Steam.
-        </p>
-        <p>
-          My wife and I often find ourselves spending more time scrolling through lists
-          than actually sitting down to watch something. It's too much. I tried to solve
-          this in the past with different notes on my iPhone, but they get cluttered and
-          unsorted.
-        </p>
-        <p>
-          I made this app to help me focus on the things I want to do, not what any
-          algorithm is telling me to do. And to remember who recommended great content
-          to me, so I can thank them later.
-        </p>
-        <p class="signature">Marc</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="last">
-    <div class="wrap">
-      <h2>Your friends recommend.<br>We remember.</h2>
-      <div class="actions">
-          <!-- Release day: take the TestFlight button out and these two in.
-          <a class="btn btn--lg" href="https://apps.apple.com/app/idAPP_ID">Get it on the App Store</a>
-          <a class="btn btn--lg btn--ghost" href="https://play.google.com/store/apps/details?id=io.postalmedia.content">Get it on Google Play</a> -->
-          <a class="btn btn--lg" href="/support/">Join the TestFlight</a>
-      </div>
-    </div>
-  </section>
-
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header><div class="wrap"><a class="logo" href="/content/"><img src="/assets/img/content/icon.webp" width="184" height="184" alt="">Content</a><nav aria-label="Content"><a href="/content/friends/">Friends</a><a href="/content/together/">Together</a><a href="/content/podcasts/">Podcasts</a><a href="/content/organize/">Organize</a><a href="/content/your-way/">Your way</a></nav><a class="lang" href="/fr/content/" lang="fr-CA" hreflang="fr" aria-label="Français">FR</a></div></header>
+<main id="main">
+<section class="hero c"><div class="wrap"><h1>Your friends know best.</h1><p class="lead">Everything you want to watch, read, hear and play. And who told you about it.</p><a class="btn" href="/support/">Get Content</a><div class="trio"><div class="ph"><img src="/assets/img/content/en/who.webp" width="780" height="1691" alt="Movies in stacks, one for each friend who recommended them"></div><div class="ph"><img src="/assets/img/content/en/shelf.webp" width="780" height="1691" alt="A library of movies to watch"></div><div class="ph"><img src="/assets/img/content/en/player.webp" width="780" height="1691" alt="A podcast playing in Content"></div></div></div></section>
+<section class="vow c "><div class="wrap"><p><b>In a world of algorithms deciding what comes next, this one’s all yours.</b><br>No algorithms. No ads. No fees.</p></div></section>
+<section class="fog c big"><div class="wrap"><h2>Never forget who told you.</h2><p class="lead">Add a title and who it came from. Their name and their words stay with it.</p><a class="more" href="/content/friends/">See how friends work</a><div class="ph"><img src="/assets/img/content/en/title2.webp" width="780" height="1691" alt="Paddington 2, recommended by Dad: Don’t argue. Just watch it." loading=lazy></div></div></section>
+<div class="wrap pair"><div class="tile"><h3>A page for every friend.</h3><p>All they’ve sent you, and what you made of it.</p><div class="ph"><img src="/assets/img/content/en/person.webp" width="780" height="1691" alt="Dad’s page" loading=lazy></div></div><div class="tile"><h3>Thank them later.</h3><p>Finish something, and Content helps you tell them.</p><div class="ph"><img src="/assets/img/content/en/thanks.webp" width="780" height="1691" alt="A thank-you message to Dad" loading=lazy></div></div></div>
+<section class="c kinds"><h2>Everything in one place.</h2><p class="lead">Movies, shows, books, music, podcasts and games. YouTube, too.</p><ul class="row" tabindex="0" aria-label="Movies, shows, books, music, podcasts and games"><li><img src="/assets/img/content/covers/paddington-2.webp" width="400" height="600" alt="Paddington 2" loading=lazy></li><li><img src="/assets/img/content/covers/tomorrow.webp" width="400" height="608" alt="Tomorrow, and Tomorrow, and Tomorrow" loading=lazy></li><li><img src="/assets/img/content/covers/blue.webp" width="400" height="400" alt="Blue, Joni Mitchell" loading=lazy></li><li><img src="/assets/img/content/covers/severance.webp" width="400" height="600" alt="Severance" loading=lazy></li><li><img src="/assets/img/content/covers/stardew.webp" width="400" height="533" alt="Stardew Valley" loading=lazy></li><li><img src="/assets/img/content/covers/heavyweight.webp" width="400" height="400" alt="Heavyweight" loading=lazy></li><li><img src="/assets/img/content/covers/spirited-away.webp" width="400" height="600" alt="Spirited Away" loading=lazy></li><li><img src="/assets/img/content/covers/zelda.webp" width="400" height="533" alt="The Legend of Zelda: Breath of the Wild" loading=lazy></li><li><img src="/assets/img/content/covers/slow-horses.webp" width="400" height="600" alt="Slow Horses" loading=lazy></li><li><img src="/assets/img/content/covers/piranesi.webp" width="400" height="600" alt="Piranesi" loading=lazy></li><li><img src="/assets/img/content/covers/hejira.webp" width="400" height="400" alt="Hejira, Joni Mitchell" loading=lazy></li><li><img src="/assets/img/content/covers/past-lives.webp" width="400" height="600" alt="Past Lives" loading=lazy></li><li><img src="/assets/img/content/covers/ppi.webp" width="400" height="400" alt="99% Invisible" loading=lazy></li><li><img src="/assets/img/content/covers/hades.webp" width="400" height="533" alt="Hades" loading=lazy></li><li><img src="/assets/img/content/covers/the-bear.webp" width="400" height="600" alt="The Bear" loading=lazy></li></ul></section>
+<section class="fog c"><div class="wrap"><h2>One library.<br>Everyone on the couch.</h2><p class="lead">Share a library with your partner, your family or your film club.</p><div class="vote" data-win="{} it is." data-tie="{} are tied." data-and=" and "><ul><li><button disabled aria-pressed="false" aria-label="Vote for Knives Out" data-n="2" data-t="Knives Out"><img src="/assets/img/content/covers/knives-out.webp" width="400" height="600" alt=""><span class="f"><svg class="face" viewBox="0 0 100 100" role="img" aria-label="Dad" style="background:#0a84ff"><path d="M 83 50 C 83 68.1 68.1 83 50 83 C 31.9 83 17 68.1 17 50 C 17 31.9 31.9 17 50 17 C 68.1 17 83 31.9 83 50 Z" fill="#FFFFFF"/><path d="M 44.8 49 C 44.8 51.63 42.63 53.8 40 53.8 C 37.37 53.8 35.2 51.63 35.2 49 C 35.2 46.37 37.37 44.2 40 44.2 C 42.63 44.2 44.8 46.37 44.8 49 Z" fill="#0a84ff"/><path d="M 64.8 49 C 64.8 51.63 62.63 53.8 60 53.8 C 57.37 53.8 55.2 51.63 55.2 49 C 55.2 46.37 57.37 44.2 60 44.2 C 62.63 44.2 64.8 46.37 64.8 49 Z" fill="#0a84ff"/><path d="M 38 61 Q 50 72 62 61" fill="none" stroke="#0a84ff" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M 20 35 C 20 20 23 5 36 5 C 43 5 46 9 50 9 C 54 9 57 5 64 5 C 77 5 80 20 80 35 Z" fill="#22222B"/><path d="M 20.4 25 L 79.6 25 L 80 35 L 20 35 Z" fill="#E9B44C"/><path d="M 6 36 C 18 29 34 31 50 31 C 66 31 82 29 94 36 C 82 43 66 41 50 41 C 34 41 18 43 6 36 Z" fill="#22222B"/></svg><svg class="face" viewBox="0 0 100 100" role="img" aria-label="Priya" style="background:#a05cf0"><path d="M 83 50 C 83 68.1 68.1 83 50 83 C 31.9 83 17 68.1 17 50 C 17 31.9 31.9 17 50 17 C 68.1 17 83 31.9 83 50 Z" fill="#FFFFFF"/><path d="M 44.8 51 C 44.8 53.63 42.63 55.8 40 55.8 C 37.37 55.8 35.2 53.63 35.2 51 C 35.2 48.37 37.37 46.2 40 46.2 C 42.63 46.2 44.8 48.37 44.8 51 Z" fill="#a05cf0"/><path d="M 64.8 51 C 64.8 53.63 62.63 55.8 60 55.8 C 57.37 55.8 55.2 53.63 55.2 51 C 55.2 48.37 57.37 46.2 60 46.2 C 62.63 46.2 64.8 48.37 64.8 51 Z" fill="#a05cf0"/><path d="M 38 62 Q 50 73 62 62" fill="none" stroke="#a05cf0" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M 17 37 C 22 27 32 14 45 5 C 52 1 60 2 64 8 C 58 8 57 11 59 14 C 66 20 77 26 83 37 Z" fill="#3B3577"/><path d="M 7 38 C 18 30 34 32 50 32 C 66 32 82 30 93 38 C 82 45 66 43 50 43 C 34 43 18 45 7 38 Z" fill="#514AA0"/><path d="M 47 11.5 L 48.5 15 L 52.2 15.3 L 49.4 17.8 L 50.2 21.4 L 47 19.5 L 43.8 21.4 L 44.6 17.8 L 41.8 15.3 L 45.5 15 Z" fill="#F6D365"/><path d="M 47 11.5 L 48.5 15 L 52.2 15.3 L 49.4 17.8 L 50.2 21.4 L 47 19.5 L 43.8 21.4 L 44.6 17.8 L 41.8 15.3 L 45.5 15 Z" fill="none" stroke="#F6D365" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M 61 22.3 L 61.8 24.3 L 64 24.5 L 62.4 25.9 L 62.9 28.1 L 61 26.9 L 59.1 28.1 L 59.6 25.9 L 58 24.5 L 60.2 24.3 Z" fill="#F6D365"/><path d="M 61 22.3 L 61.8 24.3 L 64 24.5 L 62.4 25.9 L 62.9 28.1 L 61 26.9 L 59.1 28.1 L 59.6 25.9 L 58 24.5 L 60.2 24.3 Z" fill="none" stroke="#F6D365" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/><path d="M 35 24.2 L 35.7 26 L 37.7 26.1 L 36.2 27.4 L 36.6 29.3 L 35 28.3 L 33.4 29.3 L 33.8 27.4 L 32.3 26.1 L 34.3 26 Z" fill="#F6D365"/><path d="M 35 24.2 L 35.7 26 L 37.7 26.1 L 36.2 27.4 L 36.6 29.3 L 35 28.3 L 33.4 29.3 L 33.8 27.4 L 32.3 26.1 L 34.3 26 Z" fill="none" stroke="#F6D365" stroke-width="1.0" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="face you">You</span></span></button></li><li><button disabled aria-pressed="false" aria-label="Vote for Spirited Away" data-n="1" data-t="Spirited Away"><img src="/assets/img/content/covers/spirited-away.webp" width="400" height="600" alt=""><span class="f"><svg class="face" viewBox="0 0 100 100" role="img" aria-label="Maya" style="background:#ff453a"><path d="M 14 41 L 16 41 C 18.74 41 21 43.26 21 46 L 21 54 C 21 56.74 18.74 59 16 59 L 14 59 C 11.26 59 9 56.74 9 54 L 9 46 C 9 43.26 11.26 41 14 41 Z" fill="#C9D2DE"/><path d="M 84 41 L 86 41 C 88.74 41 91 43.26 91 46 L 91 54 C 91 56.74 88.74 59 86 59 L 84 59 C 81.26 59 79 56.74 79 54 L 79 46 C 79 43.26 81.26 41 84 41 Z" fill="#C9D2DE"/><path d="M 86 50 C 86 69.75 69.75 86 50 86 C 30.25 86 14 69.75 14 50 C 14 30.25 30.25 14 50 14 C 69.75 14 86 30.25 86 50 Z" fill="#FFFFFF"/><path d="M 42 29 L 58 29 C 69.52 29 79 38.48 79 50 L 79 50 C 79 61.52 69.52 71 58 71 L 42 71 C 30.48 71 21 61.52 21 50 L 21 50 C 21 38.48 30.48 29 42 29 Z" fill="#22222B"/><path d="M 29 43 C 31 37 35 34.5 40 34" fill="none" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/><path d="M 44.8 47 C 44.8 49.63 42.63 51.8 40 51.8 C 37.37 51.8 35.2 49.63 35.2 47 C 35.2 44.37 37.37 42.2 40 42.2 C 42.63 42.2 44.8 44.37 44.8 47 Z" fill="#FFFFFF"/><path d="M 64.8 47 C 64.8 49.63 62.63 51.8 60 51.8 C 57.37 51.8 55.2 49.63 55.2 47 C 55.2 44.37 57.37 42.2 60 42.2 C 62.63 42.2 64.8 44.37 64.8 47 Z" fill="#FFFFFF"/><path d="M 40 57 Q 50 65.5 60 57" fill="none" stroke="#FFFFFF" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="face you">You</span></span></button></li><li><button disabled aria-pressed="false" aria-label="Vote for The Grand Budapest Hotel" data-n="1" data-t="The Grand Budapest Hotel"><img src="/assets/img/content/covers/the-grand-budapest-hotel.webp" width="400" height="600" alt=""><span class="f"><svg class="face" viewBox="0 0 100 100" role="img" aria-label="Sam" style="background:#30c85a"><path d="M 83 50 C 83 68.1 68.1 83 50 83 C 31.9 83 17 68.1 17 50 C 17 31.9 31.9 17 50 17 C 68.1 17 83 31.9 83 50 Z" fill="#FFFFFF"/><path d="M 44.8 50 C 44.8 52.63 42.63 54.8 40 54.8 C 37.37 54.8 35.2 52.63 35.2 50 C 35.2 47.37 37.37 45.2 40 45.2 C 42.63 45.2 44.8 47.37 44.8 50 Z" fill="#30c85a"/><path d="M 64.8 50 C 64.8 52.63 62.63 54.8 60 54.8 C 57.37 54.8 55.2 52.63 55.2 50 C 55.2 47.37 57.37 45.2 60 45.2 C 62.63 45.2 64.8 47.37 64.8 50 Z" fill="#30c85a"/><path d="M 38 61 Q 50 72 62 61" fill="none" stroke="#30c85a" stroke-width="5.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M 20 33 C 20 14 24 3 36 3 C 43 3 46 8 50 8 C 54 8 57 3 64 3 C 76 3 80 14 80 33 Z" fill="#8A5A34"/><path d="M 20.5 23 L 79.5 23 L 80 33 L 20 33 Z" fill="#5B3820"/><path d="M 10 23 C 14 31 27 31 50 31 C 73 31 86 31 90 23 C 93 37 76 42 50 42 C 24 42 7 37 10 23 Z" fill="#A36C40"/></svg><span class="face you">You</span></span></button></li></ul><p aria-live="polite" data-ask="Movie night. Tap to vote.">Movie night.</p></div><ul class="three"><li><b>Can’t decide?</b> Put it to a vote.</li><li><b>They watched ahead?</b> You’ll know you’re behind.</li><li><b>Spoiler in a note?</b> It stays shut until you’ve caught up.</li></ul><a class="more" href="/content/together/">Watch together</a></div></section>
+<section class="night c big"><div class="wrap"><h2>A podcast player.<br>A real one.</h2><p class="lead">Transcripts, chapters, clips, Trim Silence and Voice Boost. In the car and on your wrist. Or keep the player you love.</p><a class="more" href="/content/podcasts/">Hear more</a><div class="ph"><img src="/assets/img/content/en/player.webp" width="780" height="1691" alt="A podcast playing in Content" loading=lazy></div></div></section>
+<section class="swipe "><div class="wrap head"><h2>Take a closer look.</h2><div class="arrows" hidden><button aria-label="Previous"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.5 4l-6 6 6 6"/></svg></button><button aria-label="Next"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.5 4l6 6-6 6"/></svg></button></div></div><ul class="track" tabindex="0" aria-label="Take a closer look."><li><h3>How long have you got?</h3><p>Two hours? Pick for Me finds something on your list that fits.</p><div class="ph"><img src="/assets/img/content/en/spare.webp" width="780" height="1691" alt="A pick for the next two hours" loading=lazy></div></li><li><h3>Where to watch.</h3><p>Streaming, renting or buying. Included for free.</p><div class="watch"><b>Paddington 2, in Canada</b><div><b>Stream</b>Crave, Hollywood Suite</div><div><b>Rent</b>Apple TV, YouTube, Amazon</div><div><b>Buy</b>Apple TV, YouTube, Amazon</div><small>From JustWatch</small></div></li><li><h3>Scan a shelf.</h3><p>Point the camera at your books or films. Add them all at once.</p><div class="ph scan" role="img" aria-label="Six books found on a shelf"><div class="shot"><span><img src="/assets/img/content/covers/hail-mary.webp" width="400" height="617" alt="" loading=lazy><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M7 12.4l3.4 3.4L17.2 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><img src="/assets/img/content/covers/klara.webp" width="400" height="615" alt="" loading=lazy><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M7 12.4l3.4 3.4L17.2 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><img src="/assets/img/content/covers/tomorrow.webp" width="400" height="608" alt="" loading=lazy><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M7 12.4l3.4 3.4L17.2 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><img src="/assets/img/content/covers/dune-book.webp" width="400" height="716" alt="" loading=lazy><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M7 12.4l3.4 3.4L17.2 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><img src="/assets/img/content/covers/station.webp" width="400" height="605" alt="" loading=lazy><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M7 12.4l3.4 3.4L17.2 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span><img src="/assets/img/content/covers/piranesi.webp" width="400" height="600" alt="" loading=lazy><svg class="tick" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12"/><path d="M7 12.4l3.4 3.4L17.2 9" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div><b>6 books found</b></div></li><li><h3>It’s out today.</h3><p>A reminder the day it’s released, or the new season starts.</p><div class="ph"><img src="/assets/img/content/en/release.webp" width="780" height="1691" alt="Dune: Part Three, out today" loading=lazy></div></li><li><h3>Stacks.</h3><p>Auto Stack sorts the whole shelf. By series, genre, decade or friend.</p><div class="ph"><img src="/assets/img/content/en/series.webp" width="780" height="1691" alt="Movies stacked by series" loading=lazy></div></li></ul></section>
+<section class="fog c"><div class="wrap"><h2>Only what you’re into.</h2><p class="lead">Don’t play games? Turn them off, and they’re gone. Then choose your colour and your icon.</p><div class="own"><label>Movies<input type="checkbox" role="switch" class="k-movies" checked></label><label>TV shows<input type="checkbox" role="switch" class="k-shows" checked></label><label>Books<input type="checkbox" role="switch" class="k-books" checked></label><label>Music<input type="checkbox" role="switch" class="k-music" checked></label><label>Podcasts<input type="checkbox" role="switch" class="k-podcasts" checked></label><label>Games<input type="checkbox" role="switch" class="k-games"></label></div><a class="more" href="/content/your-way/">Make it yours</a></div></section>
+<section class="c"><div class="wrap"><h2>Works with your favourites.</h2><p class="names">Plex, Jellyfin, Emby, Trakt, Simkl, Apple Music, Spotify, Tidal, YouTube Music, Pocket Casts, Overcast.</p><p class="lead">A friend’s Spotify link opens in Apple Music, if that’s what you use. And your lists come with you from Letterboxd, Goodreads, IMDb and more.</p></div></section>
+<section class="fog c"><div class="wrap"><h2>One List to Rule Them All</h2><div class="letter"><p>I made this app because I often feel overwhelmed when trying to figure out what I want to do next. Every app has its own list, and none of them talk to each other. We have Netflix, Amazon Prime, Paramount+, Disney+, Apple TV, not to mention Goodreads and the different games lists on PlayStation, Xbox, Nintendo and Steam.</p><p>My wife and I often find ourselves spending more time scrolling through lists than actually sitting down to watch something. It's too much. I tried to solve this in the past with different notes on my iPhone, but they get cluttered and unsorted.</p><p>I made this app to help me focus on the things I want to do, not what any algorithm is telling me to do. And to remember who recommended great content to me, so I can thank them later.</p><p>Marc</p></div></div></section>
+<section class="end c"><div class="wrap"><img src="/assets/img/content/icon.webp" width="184" height="184" alt="" loading="lazy"><h2>Your downtime.<br>Your people.</h2><p class="lead">Free on iPhone, iPad, Mac, Apple TV and Apple Watch. Android soon.</p><a class="btn" href="/support/">Get Content</a></div></section>
 </main>
-
-<footer class="colophon">
-  <div class="wrap">
-    <span>© 2026 Postal Media</span>
-    <span>Apart from the ones on the television, the titles pictured here are made up.</span>
-    <span class="spacer"></span>
-    <a href="/content/privacy/">Privacy</a>
-    <a href="/content/terms/">Terms</a>
-    <a href="/support/">Support</a>
-    <a href="mailto:help@postalmedia.io">help@postalmedia.io</a>
-  </div>
-</footer>
-
-<script src="/assets/js/shelf.js" defer></script>
+<footer><div class="wrap"><span>© 2026 <a href="/">Postal Media</a></span><a href="/support/">Support</a><a href="/content/privacy/">Privacy</a><a href="/content/terms/">Terms</a><a href="mailto:help@postalmedia.io">help@postalmedia.io</a><p>Film and show artwork comes from TMDB, books, albums and podcasts from Apple, and games from IGDB. All of it belongs to its owners. Content uses TMDB but isn’t endorsed or certified by TMDB.</p></div></footer>
+<script src="/assets/js/content.js" defer></script>
 </body>
 </html>
