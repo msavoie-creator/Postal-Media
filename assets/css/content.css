@@ -103,3 +103,6 @@
 
 .content-page .last h2 { font-size: clamp(3rem, 1.2rem + 8.4vw, 9rem); max-width: none; letter-spacing: -.05em; line-height: .88; margin-bottom: 1.75rem; }
 @media (max-width: 40rem) { .content-page:lang(fr) .last h2 { font-size: calc(.7rem + 8.9vw); } }
+
+/* Shown by the script, so nobody without it gets buttons that do nothing. */
+.content-page [hidden] { display: none !important; }

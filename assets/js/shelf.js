@@ -87,6 +87,7 @@
   buttons.forEach(function (b) { b.addEventListener('click', function () { touched = true; choose(b.dataset.by); }); });
   back.addEventListener('click', function () { open = null; lay(); });
   var touched = false, link = document.querySelector('[data-shelf]');
+  if (link) link.hidden = false;
   if (link) link.addEventListener('click', function () {
     touched = true; shelf.scrollIntoView({ behavior: still.matches ? 'auto' : 'smooth', block: 'start' });
     setTimeout(function () { choose(link.dataset.shelf); }, still.matches ? 0 : 650);
