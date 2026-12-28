@@ -6,6 +6,11 @@
 <title>Politique de confidentialité de Content · Postal Media</title>
 <meta name="description" content="Ce que Content fait de l’information, sur iPhone, iPad, Mac, Apple TV et Android. Pas de compte, aucun pistage, et rien de vous gardé chez nous.">
 <meta name="theme-color" content="#ffffff">
+<style>@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<script>{const P=['friends','together','podcasts','add','organize','explore','your-way','privacy','terms'],n=u=>1+P.findIndex(p=>RegExp('[/-]'+p+'(/|[.]html|$)').test(u)),d=document.documentElement;
+const way=()=>{let u;try{u=navigation.activation.from.url}catch{}u=(u||document.referrer||'').split(/[?#]/)[0];const inside=/[/]content[/]|[.]html$/.test(u),a=n(u),b=n(location.pathname);return{inside,to:inside&&a==b?'same':inside&&a>b?'back':'on'}};
+if('onpagereveal'in window)addEventListener('pagereveal',e=>{const w=way(),v=e.viewTransition;if(v){d.dataset.to=w.to;v.finished.catch(()=>{}).then(()=>delete d.dataset.to)}else if(!e.persisted&&(w.inside||top!==self))d.dataset.in=w.to});
+else{const w=way();if(w.inside)d.dataset.in=w.to}}</script>
 <link rel="icon" href="/assets/brand/content-icon.png">
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/content.css">
@@ -52,7 +57,7 @@
 <tr><td>TMDB</td><td>The Movie Database</td><td>Films, séries, personnes</td><td>Le texte de votre recherche, et notre clé d&#x27;API</td></tr>
 <tr><td>Open Library</td><td>Internet Archive</td><td>Livres, auteurs</td><td>Le texte de votre recherche, ou l&#x27;ISBN d&#x27;un livre</td></tr>
 <tr><td>IGDB, par notre service</td><td>Twitch (Amazon)</td><td>Jeux vidéo</td><td>Le texte de votre recherche</td></tr>
-<tr><td>iTunes Search</td><td>Apple</td><td>Albums, balados</td><td>Le texte de votre recherche</td></tr>
+<tr><td>iTunes Search</td><td>Apple</td><td>Albums, balados, livres audio</td><td>Le texte de votre recherche, ainsi que le titre et l&#x27;auteur d&#x27;un livre que vous ouvrez, pour trouver son livre audio</td></tr>
 <tr><td>Apple Music</td><td>Apple</td><td>Albums (appareils Apple, seulement si vous l&#x27;autorisez)</td><td>Le texte de votre recherche</td></tr>
 <tr><td>MusicBrainz</td><td>MetaBrainz Foundation</td><td>Albums absents des autres catalogues</td><td>Un nom d&#x27;album ou d&#x27;artiste</td></tr>
 </tbody></table>

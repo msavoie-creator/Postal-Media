@@ -6,6 +6,11 @@
 <title>Les amis dans Content</title>
 <meta name="description" content="Retenez qui vous a recommandé quoi, gardez leurs mots et remerciez-les après. Pas de fil, pas d’inconnus.">
 <meta name="theme-color" content="#ffffff">
+<style>@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<script>{const P=['friends','together','podcasts','add','organize','explore','your-way','privacy','terms'],n=u=>1+P.findIndex(p=>RegExp('[/-]'+p+'(/|[.]html|$)').test(u)),d=document.documentElement;
+const way=()=>{let u;try{u=navigation.activation.from.url}catch{}u=(u||document.referrer||'').split(/[?#]/)[0];const inside=/[/]content[/]|[.]html$/.test(u),a=n(u),b=n(location.pathname);return{inside,to:inside&&a==b?'same':inside&&a>b?'back':'on'}};
+if('onpagereveal'in window)addEventListener('pagereveal',e=>{const w=way(),v=e.viewTransition;if(v){d.dataset.to=w.to;v.finished.catch(()=>{}).then(()=>delete d.dataset.to)}else if(!e.persisted&&(w.inside||top!==self))d.dataset.in=w.to});
+else{const w=way();if(w.inside)d.dataset.in=w.to}}</script>
 <link rel="icon" href="/assets/brand/content-icon.png">
 <link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/assets/css/content.css">

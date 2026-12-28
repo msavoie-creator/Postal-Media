@@ -28,8 +28,8 @@ for (const v of document.querySelectorAll('.vote')) {
 // Every cover is one element that moves: in a grid, in a pile, or spread out
 // from the pile it was in. `plan` says where each goes, `draw` puts it there.
 for (const box of document.querySelectorAll('.stacks')) {
-  const stage = box.querySelector('.stage'), over = box.querySelector('.names-over'), bar = box.querySelector('.by'), tabs = [...bar.children], films = [...stage.children];
-  const COVER = 150, many = n => box.dataset.many.replace('{}', n);
+  const stage = box.querySelector('.stage'), over = box.querySelector('.names-over'), top = box.querySelector('.names-top'), bar = box.querySelector('.by'), tabs = [...bar.children], films = [...stage.children];
+  const COVER = 180, many = n => box.dataset.many.replace('{}', n);
   let by = '', open = null, used = false, out = [];
   const veil = document.createElement('li'); veil.className = 'veil'; veil.ariaHidden = 'true'; stage.append(veil);
 
@@ -62,23 +62,26 @@ for (const box of document.querySelectorAll('.stacks')) {
   const label = (name, n, extra = '') => { const b = document.createElement('button'), t = document.createElement('b'), head = by === 'friend' && box.querySelector(`.heads [data-w="${name}"]`);
     t.append(...(head ? [head.firstElementChild.cloneNode(true)] : []), name); b.append(t, extra || many(n)); b.type = 'button'; return b; };
 
+  // The piles' names are under the covers, which pass over them on the way
+  // out and back; the way to fold one up is on top of everything.
   // The first film in a pile is always on top, so no cover ever changes places
   // with another. The pile being opened goes above the veil, which hides the
   // rest all at once, and stays above it while it folds back.
   // The box is as tall as its tallest arrangement, so the page never jumps.
   const draw = (focus) => {
     const p = plan(by, open), every = [''].concat(tabs.map(t => t.dataset.by).filter(Boolean));
-    const h = Math.ceil(Math.max(...every.flatMap(k => { const all = plan(k, null); return [all.h, ...all.names.map(n => plan(k, n.name).h)]; }))) + 14; stage.style.height = over.style.height = h + 'px';
+    const h = Math.ceil(Math.max(...every.flatMap(k => { const all = plan(k, null); return [all.h, ...all.names.map(n => plan(k, n.name).h)]; }))) + 14; stage.style.height = over.style.height = top.style.height = h + 'px';
     const mine = p.open?.mine || out; out = p.open?.mine || []; veil.style.opacity = p.open ? 1 : 0;
-    films.forEach((f, i) => { const a = p.at.get(f), k = mine.indexOf(f); f.style.transform = `translate(${a.x}px,${a.y}px) scale(${a.s}) translate(75px,112px) rotate(${a.r}deg) translate(-75px,-112px)`; f.style.zIndex = 100 - i + (k < 0 ? 0 : 200); f.style.transitionDelay = still ? '' : (mine.length ? Math.max(k, 0) * 30 : i * 14) + 'ms'; f.inert = !!p.open && k < 0; });
+    films.forEach((f, i) => { const a = p.at.get(f), k = mine.indexOf(f); f.style.transform = `translate(${a.x}px,${a.y}px) scale(${a.s}) translate(90px,135px) rotate(${a.r}deg) translate(-90px,-135px)`; f.style.zIndex = 100 - i + (k < 0 ? 0 : 200); f.style.transitionDelay = still ? '' : (mine.length ? Math.max(k, 0) * 30 : i * 14) + 'ms'; f.inert = !!p.open && k < 0; });
     for (const t of tabs) t.setAttribute('aria-pressed', t.dataset.by === by);
-    if (!still && over.firstChild) { const old = over.cloneNode(true); old.classList.add('gone'); old.inert = true; over.after(old); setTimeout(() => old.remove(), 200); }
-    over.textContent = '';
-    if (p.open) { const b = label(p.open.name, p.open.n), s = document.createElement('span'); s.textContent = box.dataset.shut; b.lastChild.remove(); b.append(s); b.className = 'shut'; b.style.top = '4px'; b.onclick = () => { const was = open; open = null; draw(was); }; over.append(b); if (focus) b.focus({ preventScroll: true }); return; }
+    for (const o of [over, top]) { if (!still && o.firstChild) { const old = o.cloneNode(true); old.classList.add('gone'); old.inert = true; o.after(old); setTimeout(() => old.remove(), 200); } o.textContent = ''; }
+    if (p.open) { const b = label(p.open.name, p.open.n), s = document.createElement('span'); s.textContent = box.dataset.shut; b.lastChild.remove(); b.append(s); b.className = 'shut'; b.style.top = '4px'; b.onclick = () => { const was = open; open = null; draw(was); }; top.append(b); if (focus) b.focus({ preventScroll: true }); return; }
     for (const n of p.names) { const b = label(n.name, n.n); Object.assign(b.style, { left: n.x + 'px', top: n.y + 'px', width: n.w + 'px', height: n.h + 'px' }); b.onclick = () => { used = true; open = n.name; draw(true); }; over.append(b); if (focus === n.name) b.focus({ preventScroll: true }); }
     if (p.note) { const t = document.createElement('p'); t.textContent = box.dataset.loose; t.style.top = p.note + 'px'; over.append(t); }
   };
   for (const t of tabs) t.onclick = () => { used = true; by = t.dataset.by; open = null; draw(); };
+  // Read now, so none comes up blank the first time its pile is opened.
+  for (const i of stage.querySelectorAll('img')) { i.loading = 'eager'; i.decoding = 'sync'; }
   bar.hidden = false; box.classList.add('live'); draw(); let W = box.clientWidth;
   addEventListener('resize', () => { if (box.clientWidth !== W) { W = box.clientWidth; draw(); } });
   requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('go')));
