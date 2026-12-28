@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Content · Postal Media</title>
-<meta name="description" content="Films, séries, livres, musique, balados et jeux sur une seule étagère. Retenez qui vous l’a recommandé, partagez une bibliothèque en famille, laissez l’app choisir pour vous, ajoutez des listes toutes faites, synchronisez avec iCloud sur iPhone, iPad, Mac et Apple TV. Pas de compte, rien de recueilli, aucune recommandation.">
+<meta name="description" content="Films, séries, livres, musique, balados et jeux sur une seule étagère. Qui vous en a parlé, où vous en étiez, et quoi mettre dans le temps que vous avez. Avec un lecteur de balados intégré, et sans compte.">
 <link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/content.css">
 <link rel="icon" href="/assets/brand/content-icon.png">
-<meta property="og:title" content="Content : vos médias, à votre façon">
-<meta property="og:description" content="Six sortes de médias sur une seule étagère. Pas d’algorithme, pas de compte, rien de recueilli. Nous ne recommandons rien.">
+<meta property="og:title" content="Content : vos médias, votre façon">
+<meta property="og:description" content="Tout ce que vous comptez regarder, lire, écouter et jouer, sur une seule étagère.">
 <meta property="og:url" content="https://postalmedia.io/fr/content/">
 <link rel="alternate" hreflang="en" href="https://postalmedia.io/content/">
 <link rel="alternate" hreflang="fr" href="https://postalmedia.io/fr/content/">
 <link rel="alternate" hreflang="x-default" href="https://postalmedia.io/content/">
 </head>
-<body>
+<body class="content-page">
 
 <header class="masthead">
   <div class="wrap">
@@ -30,57 +31,209 @@
 
 <main>
 
-  <section>
+  <section class="open">
     <div class="wrap">
-      <div class="hero">
+      <div class="top">
+        <h1>Vos médias.<br>Votre façon.</h1>
         <div>
-          <img src="/assets/brand/content-icon.png" alt="" width="120" height="120"
-               style="width:5.5rem;height:5.5rem;border-radius:22.4%;margin-bottom:2rem">
-          <h1 class="display">Vos médias.<br>Votre façon.</h1>
-          <p class="lede" style="margin-top:1.5rem">
-            Une seule app pour tout ce que vous comptez
-            <span class="cycle" aria-label="regarder, lire, écouter et jouer"><span>regarder.</span><span>lire.</span><span>écouter.</span><span>jouer.</span></span>
-            Et elle n’a aucune opinion sur ce que vous devriez aimer ensuite.
-          </p>
-          <ul class="stickers" style="margin-top:1.75rem" aria-label="En bref">
-            <li class="sticker">Pas d’algorithme</li>
-            <li class="sticker">Pas de compte</li>
-            <li class="sticker">Rien de recueilli</li>
-            <li class="sticker sticker--ghost">Six sortes de médias</li>
-          </ul>
+          <p class="say">Tout ce que vous comptez regarder, lire, écouter et jouer, sur une seule étagère. Qui vous en a parlé, où vous en étiez, et quoi mettre ce soir.</p>
           <div class="actions">
-            <a class="btn" href="/fr/support/">Rejoindre le TestFlight</a>
-            <span class="card__meta">iPhone · iPad · Mac · Apple TV</span>
+          <!-- Release day: take the TestFlight button out and these two in.
+          <a class="btn" href="https://apps.apple.com/app/idAPP_ID">Télécharger dans l’App Store</a>
+          <a class="btn btn--ghost" href="https://play.google.com/store/apps/details?id=io.postalmedia.content">Télécharger sur Google Play</a> -->
+          <a class="btn" href="/fr/support/">Rejoindre le TestFlight</a>
           </div>
+          <p class="where">Pour iPhone, iPad, Mac, Apple TV et Apple Watch. Android s’en vient.</p>
         </div>
-        <div>
-          <img class="shot shot--phone hero__shot" src="/assets/img/iphone-06-movies.png"
-               alt="Content sur iPhone, montrant une étagère d’affiches de films" width="1320" height="2868">
+      </div>
+
+      <div class="shelf">
+        <div class="shelf__bar" hidden>
+          <p class="shelf__name"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="9" width="11" height="15.5" rx="2" transform="rotate(-8 9 17)"/><path d="M12 8.6l7.4-1.1a2 2 0 0 1 2.3 1.7l1.5 10.2"/><path d="M14.5 21.5L25 11" stroke-width="2.6"/><path d="M25.2 3.2v3.6M23.4 5h3.6" stroke-width="1.7"/></svg> Piles automatiques</p>
+          <div class="shelf__by" role="group" aria-label="Empiler l’étagère par">
+            <button type="button" data-by="all" aria-pressed="true">Non</button>
+            <button type="button" data-by="series" aria-pressed="false">Série</button>
+            <button type="button" data-by="genre" aria-pressed="false">Genre</button>
+            <button type="button" data-by="decade" aria-pressed="false">Décennie</button>
+            <button type="button" data-by="who" aria-pressed="false">Qui vous l’a dit</button>
+          </div>
+          <button type="button" class="shelf__back" hidden>Replier la pile</button>
         </div>
+        <ul class="shelf__room" data-count="# films">
+        <li data-genre="Science-fiction" data-decade="Années 1970" data-who="Sam" data-series="Motel Lune"><img src="/assets/img/content/fr/moon1.webp" alt="Motel Lune" width="400" height="600"></li>
+        <li data-genre="Mystère" data-decade="Années 1970" data-who="Papa"><img src="/assets/img/content/fr/goose.webp" alt="Sept suspects et une oie" width="400" height="600"></li>
+        <li data-genre="Fantastique" data-decade="Années 2000" data-who="Priya" data-series="La Couronne de sel"><img src="/assets/img/content/fr/salt1.webp" alt="La Couronne de sel" width="400" height="600"></li>
+        <li data-genre="Comédie" data-decade="Années 2000" data-who="Maya"><img src="/assets/img/content/fr/goalie.webp" alt="Gardien amoureux" width="400" height="600"></li>
+        <li data-genre="Documentaire" data-decade="Années 2020" data-who="Sam"><img src="/assets/img/content/fr/bridges.webp" alt="Mes ponts préférés" width="400" height="600"></li>
+        <li data-genre="Science-fiction" data-decade="Années 1980" data-who="Sam" data-series="Motel Lune"><img src="/assets/img/content/fr/moon2.webp" alt="Motel Lune 2 : Départ tardif" width="400" height="600"></li>
+        <li data-genre="Documentaire" data-decade="Années 2010" data-who="Papa"><img src="/assets/img/content/fr/moss.webp" alt="La Vie secrète des mousses" width="400" height="600"></li>
+        <li data-genre="Mystère" data-decade="Années 1980" data-who="Papa"><img src="/assets/img/content/fr/body.webp" alt="Qui a déplacé le corps?" width="400" height="600"></li>
+        <li data-genre="Fantastique" data-decade="Années 2000" data-who="Priya" data-series="La Couronne de sel"><img src="/assets/img/content/fr/salt2.webp" alt="La Couronne de sel : Marée haute" width="400" height="600"></li>
+        <li data-genre="Comédie" data-decade="Années 2010" data-who="Maya"><img src="/assets/img/content/fr/casserole.webp" alt="La Grosse Casserole" width="400" height="600"></li>
+        <li data-genre="Science-fiction" data-decade="Années 1980" data-who="Priya" data-series="Motel Lune"><img src="/assets/img/content/fr/moon3.webp" alt="Motel Lune 3 : Complet" width="400" height="600"></li>
+        <li data-genre="Mystère" data-decade="Années 2010" data-who="Maya"><img src="/assets/img/content/fr/harbour.webp" alt="Extinction au port" width="400" height="600"></li>
+        </ul>
+        <p class="shelf__about">Voilà les piles automatiques, à peu près comme dans l’app : choisissez le classement, et l’étagère se range toute seule. Touchez une pile pour l’ouvrir. Les livres s’empilent par auteur, les albums par artiste, les jeux par console. Ou faites la vôtre, et appelez-la Dimanche pluvieux.</p>
       </div>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="prose">
-        <p class="label">Pourquoi une de plus</p>
-        <h2 class="display display--sm">Les autres suivent une seule sorte de média. Les autres services choisissent pour vous.</h2>
-        <p>
-          Il y a une app pour les films, une autre pour les livres, une autre encore
-          pour les jeux, et toutes veulent vous dire quoi essayer ensuite. Content est
-          la seule étagère pour tout ça, et elle ne suggère jamais rien. Ce qui s’y
-          trouve, c’est vous qui l’y avez mis.
-        </p>
+      <h2>Videz-vous la tête.</h2>
+      <p class="say">Films, séries, livres, musique, balados et jeux vont tous au même endroit, presque sans rien taper. Pointez votre téléphone vers une bibliothèque : il lit les tranches.</p>
+      <figure class="spines"><img src="/assets/img/content/fr/spines.webp" alt="Une étagère de livres et de disques, avec un crochet sur chaque tranche que l’app a lue" width="1600" height="760" loading="lazy"></figure>
+      <div class="beside" style="margin-top:clamp(3.5rem,8vw,7rem)">
+        <div>
+          <p class="say">Ou collez l’adresse d’un article. « Neuf films pour traverser janvier » devient neuf films, trouvés et cochés, prêts à ajouter.</p>
+          <dl class="does does--two">
+            <div><dt>Depuis une autre app</dt><dd>Apportez votre historique de Letterboxd, Goodreads, IMDb, Sofa, Sequel, Discogs, Netflix et de votre app de balados actuelle.</dd></div>
+            <div><dt>Depuis là où vous regardez</dt><dd>Connectez Plex, Jellyfin, Emby, Trakt ou Simkl : ce que vous y terminez est coché ici.</dd></div>
+            <div><dt>De partout ailleurs</dt><dd>Partagez un lien de n’importe quelle app : il aboutit sur la bonne étagère.</dd></div>
+            <div><dt>Une saga d’un seul coup</dt><dd>Tous les Oscars du meilleur film, les cent de l’AFI, Bond, Ghibli, les films Marvel dans l’ordre que vous voulez.</dd></div>
+          </dl>
+        </div>
+        <div class="beside__pic"><div class="phone"><img src="/assets/img/content/fr/gather.webp" alt="La liste de films d’un article, trouvés et cochés dans Content" width="1179" height="2556" loading="lazy"></div></div>
       </div>
     </div>
   </section>
 
-  <section class="note-band">
+  <section class="told">
+    <div class="wrap">
+      <div class="beside">
+        <div>
+          <h2>Retenez qui vous l’a dit.</h2>
+          <p class="say">Chaque titre peut porter le nom de la personne qui l’a recommandé. Une fois fini, dites-le-lui d’une touche. Pour la remercier. Ou lui en vouloir.</p>
+          <p class="say">Au bout de quelques-uns, vous verrez de qui les choix valent vraiment la peine.</p>
+          <button type="button" class="btn" data-shelf="who">Empiler selon qui vous l’a dit</button>
+        </div>
+        <ul class="told__list">
+          <li><img src="/assets/img/content/fr/goose.webp" alt="" width="400" height="600" loading="lazy"><span>Sept suspects et une oie<small>Papa. Vous avez adoré.</small></span></li>
+          <li><img src="/assets/img/content/fr/goalie.webp" alt="" width="400" height="600" loading="lazy"><span>Gardien amoureux<small>Maya. À regarder.</small></span></li>
+          <li><img src="/assets/img/content/fr/bridges.webp" alt="" width="400" height="600" loading="lazy"><span>Mes ponts préférés<small>Sam. Deux étoiles. Vous en avez discuté.</small></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="beside beside--flip">
+        <div>
+          <h2>Quarante-cinq minutes? Voilà.</h2>
+          <p class="say">Dites combien de temps vous avez, et Content choisit quelque chose qui rentre, parmi ce que vous vouliez déjà : un épisode, quelques chapitres, un album, la fin d’un balado.</p>
+          <dl class="does does--two">
+            <div><dt>À suivre</dt><dd>Le prochain épisode de tout ce que vous avez commencé, et ce que vous avez mis en file.</dd></div>
+            <div><dt>Où regarder</dt><dd>Chaque titre s’ouvre dans le service qui l’offre. Et vous voyez lesquels des vôtres valent leur prix.</dd></div>
+          </dl>
+        </div>
+        <div class="beside__pic"><div class="phone"><img src="/assets/img/content/fr/spare.webp" alt="Content qui choisit quelque chose pour 45 minutes" width="1179" height="2556" loading="lazy"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="beside">
+        <div>
+          <h2>Bon, où en étions-nous?</h2>
+          <p class="say">Revenez à une série après cinq mois : le résumé vous ramène à l’épisode où vous vous êtes arrêté. Pas une ligne de plus.</p>
+          <dl class="does does--two">
+            <div><dt>Résumés vidéo</dt><dd>Avant une nouvelle saison ou une suite, une vidéo qui revient sur la précédente, choisie pour s’arrêter au même endroit.</dd></div>
+            <div><dt>À son retour</dt><dd>Sachez quel jour commence la prochaine saison, et quand sort le film que vous attendez.</dd></div>
+            <div><dt>Votre page</dt><dd>Où vous en êtes dans chaque livre, et ce que vous avez lu cette semaine.</dd></div>
+            <div><dt>Laissez tomber</dt><dd>En pause, ou abandonné. Sans rancune, et on ne vous en parle plus.</dd></div>
+          </dl>
+        </div>
+        <div class="beside__pic"><div class="phone"><img src="/assets/img/content/fr/prev.webp" alt="Le résumé d’une série laissée il y a cinq mois" width="1179" height="2556" loading="lazy"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="beside beside--flip">
+        <div>
+          <h2>C’est aussi un vrai lecteur de balados.</h2>
+          <p class="say">Vos balados, leurs téléchargements et une seule file, à une touche de tout le reste.</p>
+          <dl class="does does--two">
+            <div><dt>Doux pour l’oreille</dt><dd>L’amplification des voix égalise tout le monde. La coupe des silences resserre les pauses. À la vitesse voulue, balado par balado.</dd></div>
+            <div><dt>Saute les pubs</dt><dd>Il les repère dans la transcription et passe par-dessus, si vous le voulez.</dd></div>
+            <div><dt>Mis par écrit</dt><dd>Des transcriptions à suivre en écoutant, faites sur votre téléphone si le balado n’en a pas.</dd></div>
+            <div><dt>Envoyez le bon bout</dt><dd>Découpez un extrait et envoyez-le en vidéo ou en audio. Ou un lien qui commence au bon moment.</dd></div>
+            <div><dt>En auto, au poignet</dt><dd>CarPlay et Android Auto. Avec l’Apple Watch, laissez le téléphone à la maison.</dd></div>
+            <div><dt>À vous, à emporter</dt><dd>Arrivez d’Overcast, de Pocket Casts ou d’ailleurs, et repartez avec tout si vous nous quittez un jour.</dd></div>
+          </dl>
+        </div>
+        <div class="beside__pic"><div class="phone"><img src="/assets/img/content/fr/player.webp" alt="Le lecteur de balados de Content" width="1179" height="2556" loading="lazy"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="beside">
+        <div>
+          <h2>Le livre, le film, le jeu, l’autre film.</h2>
+          <p class="say">Toute l’histoire réunit sur une page tout ce qui vient de la même source, et compte ce que vous en avez terminé.</p>
+          <dl class="does does--two">
+            <div><dt>Les gens derrière</dt><dd>Suivez une réalisatrice, un auteur, une actrice ou un groupe, et sachez quand il y a du nouveau.</dd></div>
+            <div><dt>Vos propres chiffres</dt><dd>Des objectifs pour l’année si vous en voulez et, en décembre, le bilan de la vôtre.</dd></div>
+          </dl>
+        </div>
+        <div class="beside__pic"><div class="phone"><img src="/assets/img/content/fr/story.webp" alt="Toute l’histoire : un livre, deux films et un jeu, dont deux terminés" width="1179" height="2556" loading="lazy"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Partagez une étagère. Gardez les secrets.</h2>
+      <p class="say">Ouvrez une bibliothèque avec les gens avec qui vous regardez des choses. Chacun y ajoute les siennes, et votre bibliothèque reste à vous.</p>
+      <dl class="does does--two">
+            <div><dt>Sans divulgâcher</dt><dd>Laissez un mot sur un épisode. Il reste verrouillé tant que l’autre ne l’a pas vu.</dd></div>
+            <div><dt>On a continué sans vous</dt><dd>Vous le saurez, avec le nombre d’épisodes à rattraper.</dd></div>
+            <div><dt>Pas d’accord</dt><dd>Passez au vote, et laissez l’étagère trancher.</dd></div>
+            <div><dt>Des piles pour tous</dt><dd>Une pile commune pour le voyage, les Fêtes ou les enfants.</dd></div>
+          </dl>
+    </div>
+  </section>
+
+  <section class="screens">
+    <div class="wrap">
+      <h2>Tous vos écrans.</h2>
+      <p class="say">Ajoutez dans le train, retrouvez sur le téléviseur. iPhone, iPad, Mac, Apple TV et Apple Watch restent au même point grâce à votre propre iCloud, à la minute près.</p>
+      <img src="/assets/img/appletv.png" alt="Content sur Apple TV" width="3840" height="2160" loading="lazy">
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Ça ne regarde que vous.</h2>
+      <p class="say">Pas de compte. Pas de pub. Rien qui compte vos touches. Votre bibliothèque est sur vos appareils et dans votre propre iCloud, et nous ne pouvons pas la voir.</p>
+      <p class="say">Toute IA est sur votre appareil : elle y lit les tranches et y écrit les transcriptions, et rien de ce qui est à vous n’entraîne quoi que ce soit. Un seul interrupteur désactive le tout.</p>
+      <p style="margin-top:1.75rem"><a class="btn btn--ghost" href="/fr/content/privacy/">Lire la politique de confidentialité</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Ce que certaines choses exigent</h2>
+      <p class="say">Content fonctionne avec iOS 18, iPadOS 18, macOS 14, tvOS 18 et watchOS 10 ou plus récent, et avec Android 8 ou plus récent. Quelques fonctions en demandent plus : si votre appareil ne peut pas les offrir, vous ne les verrez pas.</p>
+      <table class="needs">
+        <tr><th scope="row">Transcriptions faites sur l’appareil, et saut des pubs dans les balados qui n’en ont pas</th><td>iOS 26 ou macOS 26. Sur Android, un téléphone doté du modèle vocal de Google.</td></tr>
+        <tr><th scope="row">Trouver un titre à partir de la caméra, avec Visual Intelligence</th><td>Un iPhone avec Apple Intelligence et iOS 26.</td></tr>
+        <tr><th scope="row">Bibliothèques partagées et synchronisation</th><td>Des appareils Apple connectés à iCloud. Sur Android, un fichier transporte votre bibliothèque.</td></tr>
+        <tr><th scope="row">Écouter des albums dans l’app</th><td>Un appareil Apple et un abonnement à Apple Music. Ailleurs, les albums s’ouvrent dans votre app de musique.</td></tr>
+        <tr><th scope="row">Écouter sans votre téléphone</th><td>Une Apple Watch.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
     <div class="wrap">
       <div class="note">
-        <p class="label">Pourquoi je l’ai faite</p>
-        <h2 class="display display--sm">Une liste pour les gouverner toutes</h2>
+        <h2>Une liste pour les gouverner toutes</h2>
         <p>
           J’ai fait cette app parce que je me sens souvent dépassé quand j’essaie de
           décider quoi faire ensuite. Chaque app a sa propre liste, et aucune ne parle
@@ -104,175 +257,14 @@
     </div>
   </section>
 
-  <section style="padding-top:0;border-top:0">
+  <section class="last">
     <div class="wrap">
-      <p class="label">Ce qu’elle fait que les autres ne font pas</p>
-      <div class="index">
-
-        <div class="idx idx--shot">
-          <div class="idx__n">01</div>
-          <div>
-            <h3>Les six. Une étagère.</h3>
-            <p>
-              Films, séries, livres, musique, balados et jeux dans une bibliothèque, une
-              recherche, une app. Fini les listes séparées pour chacun.
-            </p>
-          </div>
-          <div class="idx__shot">
-            <img class="shot shot--phone" src="/assets/img/iphone-01-library-books.png"
-                 alt="Une étagère de couvertures de livres dans Content" width="1320" height="2868">
-          </div>
-        </div>
-
-        <div class="idx idx--shot">
-          <div class="idx__n">02</div>
-          <div>
-            <h3>Souvenez-vous de qui vous l’a dit.</h3>
-            <p>
-              Chaque élément peut porter le nom de la personne qui vous l’a recommandé.
-              Filtrez toute votre bibliothèque par personne, et quand Sam demande
-              « L’as-tu fini par regarder? », vous savez exactement de quoi il est question.
-            </p>
-            <p>Remerciez-les plus tard. Ou blâmez-les.</p>
-          </div>
-          <div class="idx__shot">
-            <img class="shot shot--phone" src="/assets/img/iphone-02-detail.png"
-                 alt="La fiche d’un livre, avec son statut, sa note et qui l’a recommandé" width="1320" height="2868">
-          </div>
-        </div>
-
-        <div class="idx">
-          <div class="idx__n">03</div>
-          <div>
-            <h3>À regarder → En visionnement → Vu.</h3>
-            <p>
-              Ou À lire → En lecture → Lu. À écouter → En écoute → Écouté. À jouer → En
-              cours → Joué. Les mots changent avec le média, et tout ce que vous avez
-              commencé se retrouve dans un seul écran En cours.
-            </p>
-            <p>Notez n’importe quoi sur cinq. Vos étoiles, pas celles d’Internet.</p>
-          </div>
-        </div>
-
-        <div class="idx">
-          <div class="idx__n">04</div>
-          <div>
-            <h3>Choisis pour moi.</h3>
-            <p>
-              Vous hésitez? Un toucher et Content choisit quelque chose <strong>sur votre propre
-              étagère</strong>, pas dans un catalogue de choses que quelqu’un a payé pour
-              mettre devant vous. Le meilleur moteur de recommandation, c’est celui que
-              vous avez déjà rempli.
-            </p>
-          </div>
-        </div>
-
-        <div class="idx">
-          <div class="idx__n">05</div>
-          <div>
-            <h3>Partagez une bibliothèque, si vous voulez.</h3>
-            <p>
-              Partagez une bibliothèque avec votre famille ou vos amis grâce à iCloud :
-              tout le monde ajoute à la même étagère, et personne n’achète le même livre
-              deux fois. Votre propre bibliothèque, vos notes et vos évaluations restent
-              les vôtres.
-            </p>
-          </div>
-        </div>
-
-        <div class="idx idx--shot">
-          <div class="idx__n">06</div>
-          <div>
-            <h3>Vos listes. Nos listes.</h3>
-            <p>
-              Votre top dix. Les films à montrer aux enfants. Tout ce qui peut se nommer,
-              classé ou non.
-            </p>
-            <p>
-              Ou ajoutez une saga entière d’un seul geste : les films Marvel dans l’ordre
-              de sortie ou de l’histoire, tous les gagnants de l’Oscar du meilleur film, le
-              Top 100 de l’AFI classé de un à cent, Star Wars, Bond, la Terre du Milieu,
-              Ghibli. Numérotés quand c’est important. Cochez-les au fur et à mesure.
-            </p>
-          </div>
-          <div class="idx__shot idx__shot--row">
-            <img class="shot shot--phone" src="/assets/img/iphone-05-compilations.png"
-                 alt="Les compilations toutes faites de Content" width="1320" height="2868">
-            <img class="shot shot--phone" src="/assets/img/iphone-04-afi.png"
-                 alt="Le Top 100 de l’AFI en liste numérotée" width="1320" height="2868">
-          </div>
-        </div>
-
-        <div class="idx">
-          <div class="idx__n">07</div>
-          <div>
-            <h3>Où regarder, écouter, jouer.</h3>
-            <p>
-              Chaque fiche mène directement aux services qui l’offrent. Décidez sur le
-              divan, touchez, et vous voilà dans la bonne app. Sans chercher dans quatre
-              d’entre elles d’abord.
-            </p>
-          </div>
-        </div>
-
-        <div class="idx">
-          <div class="idx__n">08</div>
-          <div>
-            <h3>Apportez tout avec vous.</h3>
-            <p>
-              Importez directement de Sequel, Letterboxd, IMDb, Sofa, Goodreads ou
-              Discogs. Vos statuts, évaluations, critiques et listes suivent, les
-              couvertures sont trouvées pour vous, et ce qui était incertain est mis de
-              côté pour un second coup d’œil.
-            </p>
-          </div>
-        </div>
-
-        <div class="idx">
-          <div class="idx__n">09</div>
-          <div>
-            <h3>Tous vos écrans.</h3>
-            <p>
-              iPhone, iPad, Mac et Apple TV, synchronisés par votre propre iCloud.
-              Ajoutez-le dans le train, retrouvez-le à la télé, là où vous alliez décider
-              de toute façon.
-            </p>
-          </div>
-          <div class="idx__shot idx__shot--wide">
-            <div class="grid-shots">
-              <img class="shot" src="/assets/img/appletv.png" alt="Content sur Apple TV" width="3840" height="2160">
-              <img class="shot" src="/assets/img/mac.png" alt="Content sur Mac" width="2880" height="1800">
-              <img class="shot" src="/assets/img/ipad.png" alt="Content sur iPad" width="2064" height="2752" style="width:100%;max-width:22rem">
-            </div>
-          </div>
-        </div>
-
-        <div class="idx">
-          <div class="idx__n">10</div>
-          <div>
-            <h3>Rien de recueilli.</h3>
-            <p>
-              Pas de compte, pas de connexion, pas de statistiques d’utilisation, et
-              aucune base de données chez nous. Votre bibliothèque vit sur votre appareil
-              et dans votre propre iCloud, et nous ne voyons ni l’un ni l’autre. La
-              politique de confidentialité nomme chaque service avec lequel l’app
-              communique, et ce qu’elle lui dit.
-            </p>
-            <p style="margin-top:1.25rem"><a class="btn btn--ghost" href="/fr/content/privacy/">Lire la politique de confidentialité</a></p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="closer">
-    <div class="wrap">
-      <h2 class="display display--xl">Nous ne recommandons <span class="outline">rien.</span></h2>
-      <p class="lede">Vos médias, à votre façon. C’est toute l’idée.</p>
+      <h2>Vos proches recommandent.<br>Nous, on retient.</h2>
       <div class="actions">
-        <a class="btn btn--lg" href="/fr/support/">Rejoindre le TestFlight</a>
-        <span class="card__meta">Gratuite pendant le TestFlight</span>
+          <!-- Release day: take the TestFlight button out and these two in.
+          <a class="btn btn--lg" href="https://apps.apple.com/app/idAPP_ID">Télécharger dans l’App Store</a>
+          <a class="btn btn--lg btn--ghost" href="https://play.google.com/store/apps/details?id=io.postalmedia.content">Télécharger sur Google Play</a> -->
+          <a class="btn btn--lg" href="/fr/support/">Rejoindre le TestFlight</a>
       </div>
     </div>
   </section>
@@ -282,6 +274,7 @@
 <footer class="colophon">
   <div class="wrap">
     <span>© 2026 Postal Media</span>
+    <span>À part ceux du téléviseur, les titres illustrés ici sont inventés.</span>
     <span class="spacer"></span>
     <a href="/fr/content/privacy/">Confidentialité</a>
     <a href="/fr/content/terms/">Conditions</a>
@@ -290,5 +283,6 @@
   </div>
 </footer>
 
+<script src="/assets/js/shelf.js" defer></script>
 </body>
 </html>

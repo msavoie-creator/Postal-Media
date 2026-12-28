@@ -4,17 +4,18 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Content · Postal Media</title>
-<meta name="description" content="Movies, TV, books, music, podcasts and games on one shelf. Track who recommended it, share a library with family, pick for me, ready-made lists, iCloud sync across iPhone, iPad, Mac and Apple TV. No account, nothing collected, no recommendations.">
+<meta name="description" content="Movies, TV, books, music, podcasts and games on one shelf. Who told you about it, where you stopped, and what fits in the time you have. With a podcast player built in, and no account.">
 <link rel="stylesheet" href="/assets/css/site.css">
+<link rel="stylesheet" href="/assets/css/content.css">
 <link rel="icon" href="/assets/brand/content-icon.png">
 <meta property="og:title" content="Content: your media, your way">
-<meta property="og:description" content="Six kinds of media on one shelf. No algorithm, no account, nothing collected. We don't recommend anything.">
+<meta property="og:description" content="Everything you mean to watch, read, hear and play, on one shelf.">
 <meta property="og:url" content="https://postalmedia.io/content/">
 <link rel="alternate" hreflang="en" href="https://postalmedia.io/content/">
 <link rel="alternate" hreflang="fr" href="https://postalmedia.io/fr/content/">
 <link rel="alternate" hreflang="x-default" href="https://postalmedia.io/content/">
 </head>
-<body>
+<body class="content-page">
 
 <header class="masthead">
   <div class="wrap">
@@ -30,56 +31,209 @@
 
 <main>
 
-  <section>
+  <section class="open">
     <div class="wrap">
-      <div class="hero">
+      <div class="top">
+        <h1>Your media.<br>Your way.</h1>
         <div>
-          <img src="/assets/brand/content-icon.png" alt="" width="120" height="120"
-               style="width:5.5rem;height:5.5rem;border-radius:22.4%;margin-bottom:2rem">
-          <h1 class="display">Your media.<br>Your way.</h1>
-          <p class="lede" style="margin-top:1.5rem">
-            One app for everything you mean to
-            <span class="cycle" aria-label="watch, read, hear and play"><span>watch.</span><span>read.</span><span>hear.</span><span>play.</span></span>
-            And it has no opinion about what you should like next.
-          </p>
-          <ul class="stickers" style="margin-top:1.75rem" aria-label="In short">
-            <li class="sticker">No algorithm</li>
-            <li class="sticker">No account</li>
-            <li class="sticker">Nothing collected</li>
-            <li class="sticker sticker--ghost">Six kinds of media</li>
-          </ul>
+          <p class="say">Everything you mean to watch, read, hear and play, on one shelf. Who told you about it, where you stopped, and what to put on tonight.</p>
           <div class="actions">
-            <a class="btn" href="/support/">Join the TestFlight</a>
-            <span class="card__meta">iPhone · iPad · Mac · Apple TV</span>
+          <!-- Release day: take the TestFlight button out and these two in.
+          <a class="btn" href="https://apps.apple.com/app/idAPP_ID">Get it on the App Store</a>
+          <a class="btn btn--ghost" href="https://play.google.com/store/apps/details?id=io.postalmedia.content">Get it on Google Play</a> -->
+          <a class="btn" href="/support/">Join the TestFlight</a>
           </div>
+          <p class="where">For iPhone, iPad, Mac, Apple TV and Apple Watch. Android is on its way.</p>
         </div>
-        <div>
-          <img class="shot shot--phone hero__shot" src="/assets/img/iphone-06-movies.png"
-               alt="Content on iPhone showing a shelf of film posters" width="1320" height="2868">
+      </div>
+
+      <div class="shelf">
+        <div class="shelf__bar" hidden>
+          <p class="shelf__name"><svg viewBox="0 0 28 28" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><rect x="3.5" y="9" width="11" height="15.5" rx="2" transform="rotate(-8 9 17)"/><path d="M12 8.6l7.4-1.1a2 2 0 0 1 2.3 1.7l1.5 10.2"/><path d="M14.5 21.5L25 11" stroke-width="2.6"/><path d="M25.2 3.2v3.6M23.4 5h3.6" stroke-width="1.7"/></svg> Auto Stack</p>
+          <div class="shelf__by" role="group" aria-label="Stack the shelf by">
+            <button type="button" data-by="all" aria-pressed="true">Off</button>
+            <button type="button" data-by="series" aria-pressed="false">Series</button>
+            <button type="button" data-by="genre" aria-pressed="false">Genre</button>
+            <button type="button" data-by="decade" aria-pressed="false">Decade</button>
+            <button type="button" data-by="who" aria-pressed="false">Who told you</button>
+          </div>
+          <button type="button" class="shelf__back" hidden>Fold it back up</button>
         </div>
+        <ul class="shelf__room" data-count="# films">
+        <li data-genre="Science fiction" data-decade="1970s" data-who="Sam" data-series="Moon Motel"><img src="/assets/img/content/en/moon1.webp" alt="Moon Motel" width="400" height="600"></li>
+        <li data-genre="Mystery" data-decade="1970s" data-who="Dad"><img src="/assets/img/content/en/goose.webp" alt="Seven Suspects and a Goose" width="400" height="600"></li>
+        <li data-genre="Fantasy" data-decade="2000s" data-who="Priya" data-series="The Salt Crown"><img src="/assets/img/content/en/salt1.webp" alt="The Salt Crown" width="400" height="600"></li>
+        <li data-genre="Comedy" data-decade="2000s" data-who="Maya"><img src="/assets/img/content/en/goalie.webp" alt="Goalie in Love" width="400" height="600"></li>
+        <li data-genre="Documentary" data-decade="2020s" data-who="Sam"><img src="/assets/img/content/en/bridges.webp" alt="Bridges I Have Known" width="400" height="600"></li>
+        <li data-genre="Science fiction" data-decade="1980s" data-who="Sam" data-series="Moon Motel"><img src="/assets/img/content/en/moon2.webp" alt="Moon Motel 2: Late Checkout" width="400" height="600"></li>
+        <li data-genre="Documentary" data-decade="2010s" data-who="Dad"><img src="/assets/img/content/en/moss.webp" alt="The Secret Life of Moss" width="400" height="600"></li>
+        <li data-genre="Mystery" data-decade="1980s" data-who="Dad"><img src="/assets/img/content/en/body.webp" alt="Who Moved the Body?" width="400" height="600"></li>
+        <li data-genre="Fantasy" data-decade="2000s" data-who="Priya" data-series="The Salt Crown"><img src="/assets/img/content/en/salt2.webp" alt="The Salt Crown: High Tide" width="400" height="600"></li>
+        <li data-genre="Comedy" data-decade="2010s" data-who="Maya"><img src="/assets/img/content/en/casserole.webp" alt="Big Casserole" width="400" height="600"></li>
+        <li data-genre="Science fiction" data-decade="1980s" data-who="Priya" data-series="Moon Motel"><img src="/assets/img/content/en/moon3.webp" alt="Moon Motel 3: No Vacancy" width="400" height="600"></li>
+        <li data-genre="Mystery" data-decade="2010s" data-who="Maya"><img src="/assets/img/content/en/harbour.webp" alt="Harbour Lights Out" width="400" height="600"></li>
+        </ul>
+        <p class="shelf__about">That’s Auto Stack, more or less as it is in the app: pick what a shelf goes by and it tidies itself. Press a stack to open it. Books stack by author, albums by artist, games by console. Or make your own, and call it Rainy Sunday.</p>
       </div>
     </div>
   </section>
 
   <section>
     <div class="wrap">
-      <div class="prose">
-        <p class="label">Why another one</p>
-        <h2 class="display display--sm">Every other tracker picks a lane. Every other service picks for you.</h2>
-        <p>
-          There's an app for films, a different one for books, another for games, and
-          all of them want to tell you what to try next. Content is the one shelf for
-          all of it, and it never suggests a thing. What's on it is what you put there.
-        </p>
+      <h2>Get it out of your head.</h2>
+      <p class="say">Movies, TV, books, music, podcasts and games all go in one place, and there’s hardly any typing. Point your phone at a bookcase and it reads the spines.</p>
+      <figure class="spines"><img src="/assets/img/content/en/spines.webp" alt="A shelf of books and discs with a tick on every spine the app has read" width="1600" height="760" loading="lazy"></figure>
+      <div class="beside" style="margin-top:clamp(3.5rem,8vw,7rem)">
+        <div>
+          <p class="say">Or paste the address of an article. “Nine films to get you through January” turns into nine films, found and ticked, ready to add.</p>
+          <dl class="does does--two">
+            <div><dt>From another app</dt><dd>Bring your history from Letterboxd, Goodreads, IMDb, Sofa, Sequel, Discogs, Netflix, and the podcast app you use now.</dd></div>
+            <div><dt>From what you watch on</dt><dd>Connect Plex, Jellyfin, Emby, Trakt or Simkl, and what you finish there gets ticked off here.</dd></div>
+            <div><dt>From anywhere else</dt><dd>Share a link from any app and it lands on the right shelf.</dd></div>
+            <div><dt>A whole saga at once</dt><dd>Every Best Picture, AFI’s top hundred, Bond, Ghibli, the Marvel films in either order.</dd></div>
+          </dl>
+        </div>
+        <div class="beside__pic"><div class="phone"><img src="/assets/img/content/en/gather.webp" alt="An article’s list of films, found and ticked in Content" width="1179" height="2556" loading="lazy"></div></div>
       </div>
     </div>
   </section>
 
-  <section class="note-band">
+  <section class="told">
+    <div class="wrap">
+      <div class="beside">
+        <div>
+          <h2>Remember who told you.</h2>
+          <p class="say">Every title can carry the name of the person who recommended it. When you finish, let them know in one tap. Thank them. Or blame them.</p>
+          <p class="say">After a few, you can see whose picks you should really be listening to.</p>
+          <button type="button" class="btn" data-shelf="who">Stack the shelf by who told you</button>
+        </div>
+        <ul class="told__list">
+          <li><img src="/assets/img/content/en/goose.webp" alt="" width="400" height="600" loading="lazy"><span>Seven Suspects and a Goose<small>Dad. You loved it.</small></span></li>
+          <li><img src="/assets/img/content/en/goalie.webp" alt="" width="400" height="600" loading="lazy"><span>Goalie in Love<small>Maya. Still to watch.</small></span></li>
+          <li><img src="/assets/img/content/en/bridges.webp" alt="" width="400" height="600" loading="lazy"><span>Bridges I Have Known<small>Sam. Two stars. You had words.</small></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="beside beside--flip">
+        <div>
+          <h2>Forty-five minutes? Here.</h2>
+          <p class="say">Say how long you have and Content picks something that fits, from what you already wanted: an episode, a few chapters, an album, the end of a podcast.</p>
+          <dl class="does does--two">
+            <div><dt>Up Next</dt><dd>The next episode of everything you’re partway through, and whatever you’ve queued yourself.</dd></div>
+            <div><dt>Where to watch</dt><dd>Every title opens in the service that has it. See which of yours is pulling its weight.</dd></div>
+          </dl>
+        </div>
+        <div class="beside__pic"><div class="phone"><img src="/assets/img/content/en/spare.webp" alt="Content picking something that fits in 45 minutes" width="1179" height="2556" loading="lazy"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="beside">
+        <div>
+          <h2>Now, where were we?</h2>
+          <p class="say">Come back to a show after five months and Previously On walks you up to the episode you stopped on. Not one line further.</p>
+          <dl class="does does--two">
+            <div><dt>Recaps</dt><dd>Before a new season or a sequel, a video that goes over the last one, picked to stop where it did.</dd></div>
+            <div><dt>When it’s back</dt><dd>Know the day the next season starts, and the day the film you’re waiting for comes out.</dd></div>
+            <div><dt>Your page</dt><dd>Where you are in each book, and how far you got this week.</dd></div>
+            <div><dt>Put it down</dt><dd>On hold, or not finishing it. No hard feelings, and it stops asking.</dd></div>
+          </dl>
+        </div>
+        <div class="beside__pic"><div class="phone"><img src="/assets/img/content/en/prev.webp" alt="Previously On, for a show left five months ago" width="1179" height="2556" loading="lazy"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="beside beside--flip">
+        <div>
+          <h2>It’s a whole podcast player, too.</h2>
+          <p class="say">Your shows, their downloads and one queue, a tap away from everything else you’re into.</p>
+          <dl class="does does--two">
+            <div><dt>Easy on the ears</dt><dd>Voice Boost evens out the voices. Trim Silence closes up the pauses. Any speed you like, for each show.</dd></div>
+            <div><dt>Skips the ads</dt><dd>It finds them in the transcript and jumps past them, if you ask it to.</dd></div>
+            <div><dt>Written down</dt><dd>Transcripts you can read along with, made on your phone if the show has none.</dd></div>
+            <div><dt>Send the good part</dt><dd>Cut a clip and send it as a video or just the sound. Or send a link that starts right there.</dd></div>
+            <div><dt>In the car, on your wrist</dt><dd>CarPlay and Android Auto. On Apple Watch, leave the phone at home.</dd></div>
+            <div><dt>Yours to take away</dt><dd>Come over from Overcast, Pocket Casts or any other, and take it all with you if you ever leave.</dd></div>
+          </dl>
+        </div>
+        <div class="beside__pic"><div class="phone"><img src="/assets/img/content/en/player.webp" alt="The podcast player in Content" width="1179" height="2556" loading="lazy"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="beside">
+        <div>
+          <h2>The book, the film, the game, the other film.</h2>
+          <p class="say">The Whole Story puts everything made from the same place on one page, and counts how much of it you’ve finished.</p>
+          <dl class="does does--two">
+            <div><dt>The people behind it</dt><dd>Follow a director, an author, an actor or a band, and hear when they have something new.</dd></div>
+            <div><dt>Your own numbers</dt><dd>Goals for the year if you want them, and in December, the year you had.</dd></div>
+          </dl>
+        </div>
+        <div class="beside__pic"><div class="phone"><img src="/assets/img/content/en/story.webp" alt="The Whole Story: a book, two films and a game, with two finished" width="1179" height="2556" loading="lazy"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Share a shelf. Keep the secrets.</h2>
+      <p class="say">Start a library with whoever you watch things with. Everybody adds to it, and your own library stays yours.</p>
+      <dl class="does does--two">
+            <div><dt>No spoilers</dt><dd>Leave a note on an episode. It stays locked until the other person has seen it.</dd></div>
+            <div><dt>They went ahead without you</dt><dd>You’ll hear about it, and how many episodes you have to catch up.</dd></div>
+            <div><dt>Can’t agree</dt><dd>Put it to a vote, and let the shelf decide movie night.</dd></div>
+            <div><dt>Stacks for everyone</dt><dd>A shared stack for the trip, the holidays, or the kids.</dd></div>
+          </dl>
+    </div>
+  </section>
+
+  <section class="screens">
+    <div class="wrap">
+      <h2>Every screen you own.</h2>
+      <p class="say">Add it on the train, find it on the television. iPhone, iPad, Mac, Apple TV and Apple Watch keep in step through your own iCloud, right down to the minute you paused.</p>
+      <img src="/assets/img/appletv.png" alt="Content on Apple TV" width="3840" height="2160" loading="lazy">
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>Nobody’s business but yours.</h2>
+      <p class="say">No account. No ads. Nothing counting what you tap. Your library is on your devices and in your own iCloud, and we can’t see it.</p>
+      <p class="say">Any AI is on your device: it reads spines and writes transcripts right there, and nothing of yours trains anything. One switch turns all of it off.</p>
+      <p style="margin-top:1.75rem"><a class="btn btn--ghost" href="/content/privacy/">Read the privacy policy</a></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <h2>What some of it needs</h2>
+      <p class="say">Content runs on iOS 18, iPadOS 18, macOS 14, tvOS 18 and watchOS 10 or later, and on Android 8 or later. A few things ask for more, and if your device can’t do one, you won’t be shown it.</p>
+      <table class="needs">
+        <tr><th scope="row">Transcripts made on your device, and skipping ads in shows without their own</th><td>iOS 26 or macOS 26. On Android, a phone that has Google’s on-device speech model.</td></tr>
+        <tr><th scope="row">Finding a title from what your camera sees, with Visual Intelligence</th><td>An iPhone with Apple Intelligence and iOS 26.</td></tr>
+        <tr><th scope="row">Shared libraries, and keeping devices in step</th><td>Apple devices signed in to iCloud. On Android, a file moves your library over.</td></tr>
+        <tr><th scope="row">Playing albums in the app</th><td>An Apple device and an Apple Music subscription. Elsewhere, albums open in your music app.</td></tr>
+        <tr><th scope="row">Listening without your phone</th><td>An Apple Watch.</td></tr>
+      </table>
+    </div>
+  </section>
+
+  <section>
     <div class="wrap">
       <div class="note">
-        <p class="label">Why I made it</p>
-        <h2 class="display display--sm">One List to Rule Them All</h2>
+        <h2>One List to Rule Them All</h2>
         <p>
           I made this app because I often feel overwhelmed when trying to figure out
           what I want to do next. Every app has its own list, and none of them talk to
@@ -103,168 +257,14 @@
     </div>
   </section>
 
-  <section style="padding-top:0;border-top:0">
+  <section class="last">
     <div class="wrap">
-      <p class="label">What it does that the others don't</p>
-      <div class="index">
-
-        <div class="idx idx--shot">
-          <div class="idx__n">01</div>
-          <div>
-            <h3>All six. One shelf.</h3>
-            <p>
-              Movies, TV, books, music, podcasts and games in one library, one search,
-              one app. Stop keeping a list for each.
-            </p>
-          </div>
-          <div class="idx__shot">
-            <img class="shot shot--phone" src="/assets/img/iphone-01-library-books.png"
-                 alt="A shelf of book covers in Content" width="1320" height="2868">
-          </div>
-        </div>
-
-        <div class="idx idx--shot">
-          <div class="idx__n">02</div>
-          <div>
-            <h3>Remember who told you.</h3>
-            <p>
-              Every item can carry the name of the person who recommended it. Filter your
-              whole library by recommender, so when Sam asks “did you ever watch
-              that?”, you know exactly which one they mean.
-            </p>
-            <p>Thank them later. Or blame them.</p>
-          </div>
-          <div class="idx__shot">
-            <img class="shot shot--phone" src="/assets/img/iphone-02-detail.png"
-                 alt="A book's detail screen showing status, rating and who recommended it" width="1320" height="2868">
-          </div>
-        </div>
-
-        <div class="idx">
-          <div class="idx__n">03</div>
-          <div>
-            <h3>To Watch → Watching → Watched.</h3>
-            <p>
-              Or To Read → Reading → Read. To Listen → Listening → Listened. To Play →
-              Playing → Played. The verbs change with the media, and everything you're
-              partway through gathers in one In Progress screen.
-            </p>
-            <p>Rate anything out of five. Your stars, not the internet's.</p>
-          </div>
-        </div>
-
-        <div class="idx">
-          <div class="idx__n">04</div>
-          <div>
-            <h3>Pick for me.</h3>
-            <p>
-              Can't decide? One tap and Content picks something <strong>from your own
-              shelf</strong>, not from a catalogue of things somebody paid to put in
-              front of you. The best recommendation engine is the one you already filled.
-            </p>
-          </div>
-        </div>
-
-        <div class="idx">
-          <div class="idx__n">05</div>
-          <div>
-            <h3>Share a library, if you like.</h3>
-            <p>
-              Share a library with family or friends through iCloud, so everyone adds to
-              the same shelf and nobody buys the same book twice. Your own library, notes
-              and ratings stay yours.
-            </p>
-          </div>
-        </div>
-
-        <div class="idx idx--shot">
-          <div class="idx__n">06</div>
-          <div>
-            <h3>Lists you make. Lists we made.</h3>
-            <p>
-              Your top ten. Films to show the kids. Anything you can name, ranked or not.
-            </p>
-            <p>
-              Or add a whole saga in one press: the Marvel films in release order or story
-              order, every Best Picture winner, AFI's Top 100 ranked one to a hundred,
-              Star Wars, Bond, Middle-earth, Ghibli. Numbered where it matters. Tick
-              things off as you go.
-            </p>
-          </div>
-          <div class="idx__shot idx__shot--row">
-            <img class="shot shot--phone" src="/assets/img/iphone-05-compilations.png"
-                 alt="The ready-made compilations in Content" width="1320" height="2868">
-            <img class="shot shot--phone" src="/assets/img/iphone-04-afi.png"
-                 alt="AFI's Top 100 as a numbered list" width="1320" height="2868">
-          </div>
-        </div>
-
-        <div class="idx">
-          <div class="idx__n">07</div>
-          <div>
-            <h3>Where to watch, listen, play.</h3>
-            <p>
-              Every entry links straight out to the services that have it. Decide on the
-              sofa, tap, and you're in the right app. No searching four of them first.
-            </p>
-          </div>
-        </div>
-
-        <div class="idx">
-          <div class="idx__n">08</div>
-          <div>
-            <h3>Bring everything with you.</h3>
-            <p>
-              Import straight from Sequel, Letterboxd, IMDb, Sofa, Goodreads or Discogs.
-              Your statuses, ratings, reviews and lists come across, the covers are found
-              for you, and anything that was a close call is set aside for a second look.
-            </p>
-          </div>
-        </div>
-
-        <div class="idx">
-          <div class="idx__n">09</div>
-          <div>
-            <h3>Every screen you own.</h3>
-            <p>
-              iPhone, iPad, Mac and Apple TV, kept in step through your own iCloud. Add
-              it on the train, find it on the television, where you were going to decide
-              anyway.
-            </p>
-          </div>
-          <div class="idx__shot idx__shot--wide">
-            <div class="grid-shots">
-              <img class="shot" src="/assets/img/appletv.png" alt="Content on Apple TV" width="3840" height="2160">
-              <img class="shot" src="/assets/img/mac.png" alt="Content on Mac" width="2880" height="1800">
-              <img class="shot" src="/assets/img/ipad.png" alt="Content on iPad" width="2064" height="2752" style="width:100%;max-width:22rem">
-            </div>
-          </div>
-        </div>
-
-        <div class="idx">
-          <div class="idx__n">10</div>
-          <div>
-            <h3>Nothing collected.</h3>
-            <p>
-              No account, no login, no analytics, and no database of ours. Your library
-              lives on your device and in your own iCloud, and we can't see either. The
-              privacy policy names every service the app talks to, and what it tells them.
-            </p>
-            <p style="margin-top:1.25rem"><a class="btn btn--ghost" href="/content/privacy/">Read the privacy policy</a></p>
-          </div>
-        </div>
-
-      </div>
-    </div>
-  </section>
-
-  <section class="closer">
-    <div class="wrap">
-      <h2 class="display display--xl">We don't recommend <span class="outline">anything.</span></h2>
-      <p class="lede">Your media, your way. That's the whole idea.</p>
+      <h2>Your friends recommend.<br>We remember.</h2>
       <div class="actions">
-        <a class="btn btn--lg" href="/support/">Join the TestFlight</a>
-        <span class="card__meta">Free while in TestFlight</span>
+          <!-- Release day: take the TestFlight button out and these two in.
+          <a class="btn btn--lg" href="https://apps.apple.com/app/idAPP_ID">Get it on the App Store</a>
+          <a class="btn btn--lg btn--ghost" href="https://play.google.com/store/apps/details?id=io.postalmedia.content">Get it on Google Play</a> -->
+          <a class="btn btn--lg" href="/support/">Join the TestFlight</a>
       </div>
     </div>
   </section>
@@ -274,6 +274,7 @@
 <footer class="colophon">
   <div class="wrap">
     <span>© 2026 Postal Media</span>
+    <span>Apart from the ones on the television, the titles pictured here are made up.</span>
     <span class="spacer"></span>
     <a href="/content/privacy/">Privacy</a>
     <a href="/content/terms/">Terms</a>
@@ -282,5 +283,6 @@
   </div>
 </footer>
 
+<script src="/assets/js/shelf.js" defer></script>
 </body>
 </html>

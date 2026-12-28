@@ -1,0 +1,105 @@
+/* ==========================================================================
+   The Content page
+   --------------------------------------------------------------------------
+   Loaded after site.css, on /content/ and /fr/content/ only. The shelf of
+   posters is the loud thing here. Everything under it stays quiet: white
+   type on black, one button in orange, and the app's own pages.
+
+   Every title on the posters is made up, and so are the posters: see
+   assets/img/content/README.md.
+   ========================================================================== */
+
+.content-page { --bg: #000; --line: #222; }
+.content-page section { padding-block: clamp(3.5rem, 9vw, 8rem); }
+.content-page section + section { border-top: 0; }
+.content-page h2 { font-size: clamp(2.2rem, 1.3rem + 3.6vw, 4.6rem); font-weight: 900; letter-spacing: -0.04em; line-height: .95; margin: 0 0 1.25rem; text-wrap: balance; max-width: 15ch; }
+.content-page .say { font-size: clamp(1.1rem, 1rem + .5vw, 1.35rem); line-height: 1.45; max-width: 34rem; color: var(--fg); margin: 0 0 1em; }
+.content-page a:focus-visible, .content-page button:focus-visible, .content-page summary:focus-visible { outline: 3px solid var(--fg); outline-offset: 3px; }
+
+/* --- Hero ----------------------------------------------------------------- */
+.content-page .open { padding-block: clamp(2.5rem, 6vw, 5rem) 0; }
+.open .top { display: grid; gap: 1.5rem clamp(2rem, 6vw, 6rem); align-items: end; }
+@media (min-width: 60rem) { .open .top { grid-template-columns: 1.3fr 1fr; } }
+.open h1 { font-size: clamp(3.1rem, 1.6rem + 6.4vw, 7.6rem); line-height: .9; letter-spacing: -.055em; font-weight: 900; margin: 0; }
+.open .where { color: var(--muted); font-size: .95rem; margin: 1rem 0 0; }
+.open .actions { margin-top: 1.5rem; }
+
+/* --- The shelf --------------------------------------------------------------
+   Posters that gather themselves into stacks, the way Auto Stack does it in
+   the app. Without the script it's a plain grid of them. With it, each one
+   is placed from the top left corner of .shelf__room and moved by a
+   transform, so nothing is laid out again while they fly. */
+.shelf { margin-top: clamp(2.5rem, 5vw, 4rem); scroll-margin-top: 5.5rem; }
+.shelf__bar { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .9rem; margin-bottom: 1.5rem; }
+.shelf__name { display: inline-flex; align-items: center; gap: .55rem; font-weight: 800; margin: 0; }
+.shelf__name svg { width: 1.7rem; height: 1.7rem; color: var(--accent); }
+.shelf__by { display: flex; background: #1C1C1E; border-radius: 999px; padding: 4px; overflow-x: auto; scrollbar-width: none; max-width: 100%; }
+.shelf__by::-webkit-scrollbar { display: none; }
+.shelf__by button { font: inherit; font-size: .95rem; font-weight: 650; white-space: nowrap; border: 0; background: none; color: var(--fg-soft); padding: .55rem 1.05rem; border-radius: 999px; cursor: pointer; }
+.shelf__by button:hover { color: var(--fg); }
+.shelf__by button[aria-pressed="true"] { background: #48484A; color: #fff; }
+.shelf__room { position: relative; display: grid; grid-template-columns: repeat(auto-fill, minmax(8.5rem, 1fr)); gap: 1rem; list-style: none; margin: 0; padding: 0; }
+.shelf__room img { width: 100%; border-radius: .55rem; box-shadow: 0 10px 24px -10px #000; }
+.shelf.is-live .shelf__room { display: block; transition: height .7s cubic-bezier(.3,.9,.3,1); }
+.shelf.is-live .shelf__room li { position: absolute; left: 0; top: 0; width: var(--w); transform-origin: 50% 60%; transition: transform .75s cubic-bezier(.3,1.15,.4,1), opacity .35s; will-change: transform; }
+.shelf.is-still .shelf__room, .shelf.is-still .shelf__room li { transition: none; }
+.shelf__pile { position: absolute; left: 0; top: 0; width: var(--w); border: 0; background: none; color: var(--fg); font: inherit; text-align: left; padding: 0; cursor: pointer; opacity: 0; transition: opacity .3s .35s; z-index: 50; display: flex; flex-direction: column; justify-content: flex-end; }
+.shelf__pile.is-in { opacity: 1; }
+.shelf__pile b { display: block; font-size: 1rem; line-height: 1.2; }
+.shelf__pile span { color: var(--muted); font-size: .88rem; }
+.shelf__back { font: inherit; font-weight: 700; color: var(--fg); background: #1C1C1E; border: 0; border-radius: 999px; padding: .6rem 1.1rem; cursor: pointer; }
+.shelf__back[hidden] { display: none; }
+.shelf__about { color: var(--muted); font-size: .95rem; max-width: 38rem; margin: 1.75rem 0 0; }
+
+/* --- Words beside a page of the app ----------------------------------------- */
+.beside { display: grid; gap: clamp(2rem, 6vw, 6rem); align-items: center; }
+.beside > * { min-width: 0; }
+@media (min-width: 56rem) {
+  .beside { grid-template-columns: 1fr minmax(17rem, 23rem); }
+  .beside--flip { grid-template-columns: minmax(17rem, 23rem) 1fr; }
+  .beside--flip > .beside__pic { order: -1; }
+}
+.phone { width: min(21rem, 84%); margin-inline: auto; border-radius: 2.9rem; border: 9px solid #1b1b1d; background: #000; overflow: hidden; }
+@media (min-width: 56rem) { .phone { width: 100%; } }
+.phone img { width: 100%; }
+
+/* What it does, a name and a line each. */
+.does { margin: 2rem 0 0; padding: 0; max-width: 40rem; display: grid; gap: 1.35rem 2.5rem; }
+@media (min-width: 40rem) { .does--two { grid-template-columns: 1fr 1fr; max-width: 48rem; } }
+.does dt { font-weight: 800; color: var(--fg); }
+.does dd { margin: .15rem 0 0; color: var(--fg-soft); }
+
+/* --- Scanning a shelf --------------------------------------------------------- */
+.spines { margin: clamp(2.5rem, 5vw, 4rem) 0 0; }
+.spines img { width: 100%; border-radius: 1.25rem; }
+@media (max-width: 40rem) { .spines { overflow: hidden; border-radius: 1.25rem; } .spines img { width: 190%; max-width: none; border-radius: 0; } }
+
+/* --- Who told you --------------------------------------------------------------- */
+.told { background: var(--orange); color: #000; }
+.content-page .told h2 { max-width: 12ch; }
+.content-page .told .say { color: #000; }
+.told .btn { background: #000; color: #fff; border-color: #000; font: inherit; font-weight: 800; cursor: pointer; margin-top: .75rem; }
+.told ::selection { background: #000; color: #fff; }
+.content-page .told a:focus-visible, .content-page .told button:focus-visible { outline-color: #000; }
+.told .beside { align-items: end; }
+.told__list { list-style: none; margin: 0; padding: 0; font-weight: 800; letter-spacing: -.02em; font-size: clamp(1.15rem, 1rem + .7vw, 1.5rem); line-height: 1.2; }
+.told__list li { display: flex; gap: .9rem; align-items: center; padding-block: .6rem; }
+.told__list img { width: 3.1rem; border-radius: .3rem; flex: none; }
+.told__list small { display: block; font-size: .95rem; font-weight: 500; letter-spacing: 0; }
+
+/* --- Every screen --------------------------------------------------------------- */
+.screens img { width: 100%; border-radius: 1.1rem; margin-top: clamp(2rem, 4vw, 3rem); }
+
+/* --- What some of it needs -------------------------------------------------------- */
+.needs { width: 100%; border-collapse: collapse; margin-top: 1.5rem; max-width: 54rem; }
+.needs th, .needs td { text-align: left; vertical-align: top; padding: .95rem 1.5rem .95rem 0; border-bottom: 1px solid var(--line); }
+.needs th { font-weight: 800; width: 38%; }
+.needs td { color: var(--fg-soft); }
+@media (max-width: 40rem) { .needs th, .needs td { display: block; width: auto; padding-right: 0; } .needs th { border: 0; padding-bottom: 0; } .needs td { padding-top: .2rem; } }
+
+.content-page .note { background: #111; border-left: 0; border-radius: 1.5rem; }
+.content-page .note h2 { font-size: clamp(1.8rem, 1.2rem + 2vw, 3rem); }
+.content-page .note .signature { color: var(--fg); }
+
+.content-page .last h2 { font-size: clamp(3rem, 1.2rem + 8.4vw, 9rem); max-width: none; letter-spacing: -.05em; line-height: .88; margin-bottom: 1.75rem; }
+@media (max-width: 40rem) { .content-page:lang(fr) .last h2 { font-size: calc(.7rem + 8.9vw); } }
