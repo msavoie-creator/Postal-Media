@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explore with Content</title>
+<meta name="description" content="The Whole Story behind a title, ready-made lists to finish, the people you follow, and YouTube videos to come back to.">
+<meta name="theme-color" content="#ffffff">
+<style>@view-transition{navigation:auto}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style>
+<script>{const P=['friends','together','podcasts','add','organize','explore','your-way','privacy','terms'],n=u=>1+P.findIndex(p=>RegExp('[/-]'+p+'(/|[.]html|$)').test(u)),d=document.documentElement;
+const way=()=>{let u;try{u=navigation.activation.from.url}catch{}u=(u||document.referrer||'').split(/[?#]/)[0];const inside=/[/]content[/]|[.]html$/.test(u),a=n(u),b=n(location.pathname);return{inside,to:inside&&a==b?'same':inside&&a>b?'back':'on'}};
+if('onpagereveal'in window)addEventListener('pagereveal',e=>{const w=way(),v=e.viewTransition;if(v){d.dataset.to=w.to;v.finished.catch(()=>{}).then(()=>delete d.dataset.to)}else if(!e.persisted&&(w.inside||top!==self))d.dataset.in=w.to});
+else{const w=way();if(w.inside)d.dataset.in=w.to}}</script>
+<link rel="icon" href="/assets/brand/content-icon.png">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/content.css">
+<meta property="og:title" content="Explore with Content">
+<meta property="og:description" content="The Whole Story behind a title, ready-made lists to finish, the people you follow, and YouTube videos to come back to.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://postalmedia.io/content/explore/">
+<meta property="og:image" content="https://postalmedia.io/assets/img/content/en/share.jpg">
+<link rel="alternate" hreflang="en" href="https://postalmedia.io/content/explore/">
+<link rel="alternate" hreflang="fr" href="https://postalmedia.io/fr/content/explore/">
+<link rel="alternate" hreflang="x-default" href="https://postalmedia.io/content/explore/">
+</head>
+<body>
+<a class="skip" href="#main">Skip to the page</a>
+<header><div class="wrap"><a class="logo" href="/content/"><img src="/assets/img/content/icon.webp" width="184" height="184" alt="">Content</a><nav aria-label="Content"><a href="/content/friends/">Friends</a><a href="/content/together/">Together</a><a href="/content/podcasts/">Podcasts</a><a href="/content/add/">Add</a><a href="/content/organize/">Organize</a><a href="/content/explore/" aria-current=page>Explore</a><a href="/content/your-way/">Your way</a></nav><a class="lang" href="/fr/content/explore/" lang="fr-CA" hreflang="fr" aria-label="Français">FR</a></div></header>
+<main id="main">
+<section class="hero c"><div class="wrap"><h1>One thing leads to another.</h1><p class="lead">The book behind the film. The director behind the camera. The list you’ll be on all year.</p><a class="btn" href="/support/">Get Content</a><div class="trio"><div class="ph"><img src="/assets/img/content/en/maker.webp" width="780" height="1691" alt="Denis Villeneuve’s page"></div><div class="ph"><img src="/assets/img/content/en/story.webp" width="780" height="1691" alt="Dune: its books, films and shows on one page"></div><div class="ph"><img src="/assets/img/content/en/best.webp" width="780" height="1691" alt="Every Best Picture, with some ticked off"></div></div></div></section>
+<section class="vow c "><div class="wrap"><p><b>“I loved it. Now what?”</b><br>Start with what it came from.</p></div></section>
+<section class="fog c big"><div class="wrap"><h2>The Whole Story.</h2><p class="lead">Dune is a book. And films, shows, games and albums. See it all on one page, and how far you’ve got.</p><div class="ph"><img src="/assets/img/content/en/story.webp" width="780" height="1691" alt="Dune: its books, films and shows on one page" loading=lazy></div></div></section>
+<section class="c lists"><div class="wrap"><h2>Lists worth finishing.</h2><p class="lead">Add one that’s ready made, and tick it off. Or make your own, and share it.</p><p class="names">Best Picture, Marvel, Star Wars, James Bond, Studio Ghibli, Pixar, A24, Game of the Year.</p></div></section>
+<div class="wrap pair"><div class="tile"><h3>Pick a mountain.</h3><p>Franchises, studios, directors, awards, and the ones critics agree on.</p><div class="ph"><img src="/assets/img/content/en/lists.webp" width="780" height="1691" alt="Ready-made lists" loading=lazy></div></div><div class="tile"><h3>Climb it.</h3><p>Tick off what you’ve seen. In release order, or in the story’s.</p><div class="ph"><img src="/assets/img/content/en/best.webp" width="780" height="1691" alt="Every Best Picture, with some ticked off" loading=lazy></div></div></div>
+<section class="c lists"><div class="wrap"><h2>Follow who made it.</h2><p class="lead">Directors, actors, authors and musicians. When there’s something new, you’ll know.</p></div></section>
+<div class="wrap pair"><div class="tile"><h3>All their work.</h3><p>Open anyone in the credits, and see everything they’ve done.</p><div class="ph"><img src="/assets/img/content/en/maker.webp" width="780" height="1691" alt="Denis Villeneuve’s page" loading=lazy></div></div><div class="tile"><h3>And what’s next.</h3><p>Their new ones land in Coming Up, with who brought them there.</p><div class="ph"><img src="/assets/img/content/en/news.webp" width="780" height="1691" alt="Coming up from the people you follow" loading=lazy></div></div></div>
+<section class="night c big after"><div class="wrap"><h2>Saved from YouTube.<br>Watched right here.</h2><p class="lead">Share a video to Content, and it waits with your shows. Play it in the app, and pick up where you left off.</p><div class="duo"><div class="ph"><img src="/assets/img/content/en/videos.webp" width="780" height="1691" alt="Saved YouTube videos" loading=lazy></div><div class="ph"><img src="/assets/img/content/en/video.webp" width="780" height="1691" alt="A YouTube video, part watched, that Maya recommended" loading=lazy></div></div></div></section>
+<section class="end c"><div class="wrap"><img src="/assets/img/content/icon.webp" width="184" height="184" alt="" loading="lazy"><h2>Your downtime.<br>Your people.</h2><p class="lead">Free on iPhone, iPad, Mac, Apple TV and Apple Watch. Android soon.</p><a class="btn" href="/support/">Get Content</a></div></section>
+</main>
+<footer><div class="wrap"><span>© 2026 <a href="/">Postal Media</a></span><a href="/support/">Support</a><a href="/content/privacy/">Privacy</a><a href="/content/terms/">Terms</a><a href="mailto:help@postalmedia.io">help@postalmedia.io</a><p>Film and show artwork comes from TMDB, books, albums and podcasts from Apple, games from IGDB, and videos from YouTube. All of it belongs to its owners. Content uses TMDB but isn’t endorsed or certified by TMDB.</p></div></footer>
+<script src="/assets/js/content.js" defer></script>
+</body>
+</html>
