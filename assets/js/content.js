@@ -88,5 +88,82 @@ for (const box of document.querySelectorAll('.stacks')) {
   // The first time it comes into view it stacks itself, once, to show how.
   if (!still) new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); setTimeout(() => { if (!used) { by = 'friend'; draw(); } }, 900); } }, { threshold: .55 }).observe(stage);
 }
+// Every list there is, out to the horizon, into the one in Content. The page
+// holds still and the scroll runs it, forwards and back; nothing waits, every
+// bit of scroll moves something. With motion turned down the page shows only
+// how it ends, which is also what it is without this file.
+for (const box of still ? [] : document.querySelectorAll('.funnel')) {
+  const pin = box.querySelector('.pin'), field = box.querySelector('.field'), phone = box.querySelector('.dev'), mark = phone.querySelector('img'), rows = [...phone.querySelectorAll('li')];
+  const tally = box.querySelector('.num'), beats = [...box.querySelectorAll('.beat')], menu = document.querySelector('header');
+  const clamp = v => Math.max(0, Math.min(1, v)), lerp = (a, b, t) => a + (b - a) * t, out = t => 1 - (1 - t) ** 3;
+  // The same scatter every time.
+  let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  // Three covers on each, from the page's own; none is asked for until the page is nearly there.
+  const used = { w: 0, m: 0, p: 0, b: 0, g: 0 }, later = [];
+  const covers = (card, kind, from) => { const th = document.createElement('div'), all = field.dataset[kind].split(' '); th.className = 'th';
+    for (let k = 0; k < 3; k++) { const img = new Image(); img.alt = ''; img.decoding = 'async'; later.push([img, all[(from + k) % all.length]]); th.append(img); }
+    if (kind === 'm' || kind === 'p') card.classList.add('sq'); card.append(th); };
+  const named = field.children.length, cards = [...field.children].map(card => { const kind = card.dataset.k;
+    if (kind !== 'n') { covers(card, kind, used[kind]); used[kind] += kind === 'w' ? 3 : 1; }
+    return { card, jx: rnd() - .5, jy: rnd() - .5, k: .86 + rnd() * .5 }; });
+  // Past the last one with a name there are more, too far off to read.
+  for (let n = 0; n < 24; n++) { const card = document.createElement('li'); card.className = 'far'; card.append(document.createElement('b'), document.createElement('span'));
+    covers(card, 'wbgwmwpwbgw'[n % 11], n * 2); field.append(card); cards.push({ card, jx: rnd() - .5, jy: rnd() - .5, k: .86 + rnd() * .5 }); }
+  const bring = () => { for (const [img, name] of later.splice(0)) img.src = `/assets/img/content/covers/${name}.webp`; for (const img of phone.querySelectorAll('img')) img.loading = 'eager'; };
+  if ('IntersectionObserver' in window) new IntersectionObserver((e, o) => { if (e.some(x => x.isIntersecting)) { o.disconnect(); bring(); } }, { rootMargin: '200% 0px' }).observe(box); else bring();
+
+  // Standing on a floor that runs to the horizon: nine rows, each further off.
+  const HORIZON = .33, DEPTH = [90, 420, 840, 1380, 2050, 2850, 3800, 5000, 6600];
+  let W = 0, H = 0, under = -1, live = [], to = {}, drawn = '';
+  const lay = () => {
+    const narrow = W < 620, counts = narrow ? [3, 4, 5, 5, 6, 6, 7, 8, 9] : [4, 5, 6, 7, 7, 8, 8, 11, 13], horizon = H * HORIZON, floor = H * .6;
+    // On a phone the rows fall away more slowly, so the second and third can still be read.
+    const LENS = narrow ? 1700 : 1100, near = LENS / (LENS + DEPTH[0]), last = LENS / (LENS + DEPTH[8]);
+    live = []; let n = 0;
+    counts.forEach((count, row) => {
+      // The unnamed ones start after every name, however many of those fit.
+      if (row === 7) for (; n < named; n++) cards[n].card.style.display = 'none';
+      const s = LENS / (LENS + DEPTH[row]);
+      for (let j = 0; j < count; j++, n++) { const c = cards[n], along = (j + .5) / count - .5;
+        c.x = W / 2 + (along + c.jx * .6 / count + (row % 2 ? .22 : -.12) / count) * W * 1.2; c.y = horizon + (floor + c.jy * H * .1) * s;
+        // No two the same size. The far ones are paler.
+        c.s = s / near * c.k; c.row = row; c.far = .7 - .7 * Math.sqrt((s - last) / (near - last));
+        // The nearest go first, and in each row the middle before the edges.
+        c.at = (row + Math.abs(along) * 1.6) / 8.8 * .66; c.card.style.display = ''; live.push(c); }
+    });
+    for (; n < cards.length; n++) cards[n].card.style.display = 'none';
+  };
+  // `pre` runs while the section is still coming up the screen, `p` while it holds still.
+  const draw = (p, pre) => {
+    if (drawn === (drawn = p + '/' + pre)) return;
+    // Walking in among them the whole way, at the pace of the scroll.
+    const dolly = .72 + .13 * pre + .8 * (1 - (1 - p) ** 1.5), horizon = H * HORIZON, f = clamp((p - .05) / .9);
+    phone.style.transform = `translateY(${((1 - out(clamp(p / .15))) * H * .7 + (.5 - p) * H * .08).toFixed(1)}px) scale(${(.95 + .15 * p).toFixed(4)})`; phone.style.opacity = clamp(p / .04);
+    // They go into Content itself: its mark at the top of the phone, wherever the phone is by now.
+    const a = mark.getBoundingClientRect(), b = pin.getBoundingClientRect(); to = { x: a.left - b.left + a.width / 2, y: a.top - b.top + a.height / 2, s: a.width / (cards[0].card.offsetWidth || 164) };
+    let home = 0;
+    for (const c of live) { const t = clamp((f - c.at) / .34), e = t * t * (3 - 2 * t), u = 1 - e;
+      const x0 = W / 2 + (c.x - W / 2) * dolly, y0 = horizon + (c.y - horizon) * dolly;
+      // Up and over, then down into the list.
+      const mx = to.x + (x0 - to.x) * .5, my = Math.min(y0, to.y) - H * .24, x = u * u * x0 + 2 * u * e * mx + e * e * to.x, y = u * u * y0 + 2 * u * e * my + e * e * to.y;
+      c.card.style.transform = `translate3d(${x.toFixed(1)}px,${y.toFixed(1)}px,0) scale(${lerp(c.s * dolly, to.s, e ** .7).toFixed(4)}) rotate(${(c.jx * 14 * Math.sin(e * Math.PI)).toFixed(2)}deg)`;
+      // Pale, not see-through: they overlap. They clear as they come nearer.
+      c.card.style.setProperty('--mist', (c.far * (1 - clamp(t * 3)) * (1 - .5 * p) * .78).toFixed(3));
+      c.card.style.opacity = (1 - clamp((t - .86) / .14)).toFixed(3); c.card.style.zIndex = t > 0 ? 20 : 10 - c.row; if (t >= .9) home++; }
+    if (home !== +mark.dataset.home) { mark.dataset.home = home; mark.style.transform = `scale(${home && home < live.length ? 1.18 : 1})`; }
+    const left = live.length - home, says = left > 0 ? tally.dataset.many.replace('{}', left + (home ? 1 : 0)) : tally.dataset.one; if (tally.textContent !== says) tally.textContent = says;
+    rows.forEach((li, k) => li.classList.toggle('in', home >= (k + 1) * live.length / (rows.length + .6)));
+    const show = [1 - clamp((p - .04) / .08), clamp((p - .11) / .05) * (1 - clamp((p - .9) / .04)), clamp((p - .93) / .05)];
+    beats.forEach((beat, k) => { beat.style.opacity = show[k].toFixed(3); beat.style.transform = `translateY(${(k ? (1 - show[k]) * 14 : -p * H * .5).toFixed(1)}px)`; });
+  };
+  const where = () => { const r = box.getBoundingClientRect(), run = r.height - pin.offsetHeight; return [run > 0 ? clamp((under - r.top) / run) : 1, clamp(1 - (r.top - under) / (innerHeight - under))]; };
+  // The menu stays at the top of the screen, so the page holds still under it.
+  const fit = () => { const t = menu ? menu.offsetHeight : 0; if (t !== under) box.style.setProperty('--top', (under = t) + 'px');
+    if (pin.clientWidth !== W || pin.clientHeight !== H) { W = pin.clientWidth; H = pin.clientHeight; lay(); drawn = ''; } draw(...where()); };
+  let asked = false;
+  addEventListener('scroll', () => { if (!asked) { asked = true; requestAnimationFrame(() => { asked = false; draw(...where()); }); } }, { passive: true });
+  addEventListener('resize', fit); addEventListener('load', fit); addEventListener('pageshow', fit);
+  box.classList.add('live'); fit();
+}
 // On a phone the menu scrolls sideways: start with the page you're on in view.
 {const nav=document.querySelector('header nav'),a=nav&&nav.querySelector('[aria-current]');if(a)nav.scrollLeft=a.offsetLeft-nav.offsetLeft-nav.clientWidth/2+a.offsetWidth/2}
