@@ -5,8 +5,12 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Postal Media</title>
 <meta name="description" content="Postal Media est un petit studio qui fait des logiciels pour les gens qui aiment divertir et se divertir.">
-<link rel="stylesheet" href="/assets/css/site.css">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/assets/brand/postal-media.svg" type="image/svg+xml">
+<link rel="preload" href="/assets/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/css/content.css">
+<link rel="stylesheet" href="/assets/css/site.css">
+<script src="/assets/js/site.js"></script>
 <meta property="og:title" content="Postal Media">
 <meta property="og:description" content="Un petit studio qui fait des logiciels pour les gens qui aiment divertir et se divertir.">
 <meta property="og:type" content="website">
@@ -16,133 +20,35 @@
 <link rel="alternate" hreflang="x-default" href="https://postalmedia.io/">
 </head>
 <body>
-
-<header class="masthead">
-  <div class="wrap">
-    <a class="home" href="/fr/">Postal Media</a>
-    <nav>
-      <a href="/fr/content/">Content</a>
-      <a href="/fr/plateau/">Plateau</a>
-      <a href="/fr/support/">Aide</a>
-      <a class="lang" href="/" lang="en" hreflang="en" aria-label="English">EN</a>
-    </nav>
-  </div>
-</header>
-
-<main>
-
-  <section>
-    <div class="wrap">
-      <div class="stamp-card">
-        <!-- The paint the stamp sits on. Drawn rather than photographed:
-             a white block pushed around by turbulence for the ragged
-             edges, then bitten into by a second, finer noise for the
-             dry-brush speckle. It carries no meaning, so it is hidden
-             from anyone not looking at it. -->
-        <svg class="paint" viewBox="0 0 600 300" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-          <defs>
-            <filter id="brush" x="-18%" y="-30%" width="136%" height="160%">
-              <!-- 1. Ragged edge. The noise is far coarser across than down,
-                      so the outline wanders sideways like a dragged brush
-                      rather than bobbling evenly like a cloud. -->
-              <feTurbulence type="fractalNoise" baseFrequency="0.005 0.038"
-                            numOctaves="5" seed="11" result="edgeNoise"/>
-              <feDisplacementMap in="SourceGraphic" in2="edgeNoise" scale="64"
-                                 xChannelSelector="R" yChannelSelector="G" result="ragged"/>
-
-              <!-- 2. Dry brush. Streaks, not dust: a low horizontal frequency
-                      against a high vertical one pulls the noise into long
-                      thin runs, which is what a brush low on paint leaves. -->
-              <feTurbulence type="fractalNoise" baseFrequency="0.016 0.4"
-                            numOctaves="3" seed="5" result="grain"/>
-              <!-- A steep slope on purpose. A gentle one leaves the streaks
-                   half-transparent, and half-transparent white on black is
-                   grey, which reads as a blurred edge rather than a painted
-                   one. Paint is either there or it isn't. -->
-              <feColorMatrix in="grain" type="matrix" result="streaks"
-                             values="0 0 0 0 1
-                                     0 0 0 0 1
-                                     0 0 0 0 1
-                                     6 0 0 0 -2.15"/>
-              <feComposite in="ragged" in2="streaks" operator="in" result="bitten"/>
-
-              <!-- 3. Protect the middle. Blurring the shape and then keeping
-                      only what stays near-opaque leaves an eroded core, which
-                      is laid back over the streaks. Without this the brush
-                      eats through the whole swash and the stamp becomes
-                      unreadable. The paint has to be paint under the mark
-                      and texture only at the edges. -->
-              <feGaussianBlur in="ragged" stdDeviation="19" result="soft"/>
-              <feColorMatrix in="soft" type="matrix" result="core"
-                             values="0 0 0 0 1
-                                     0 0 0 0 1
-                                     0 0 0 0 1
-                                     0 0 0 7 -4.6"/>
-              <feComposite in="core" in2="bitten" operator="over"/>
-            </filter>
-          </defs>
-          <rect x="34" y="34" width="532" height="232" fill="#FFFFFF" filter="url(#brush)"/>
-        </svg>
-        <img class="stamp" src="/assets/brand/postal-media.svg" alt="Postal Media" width="510" height="240">
-      </div>
-      <h1 class="display" style="margin-top:3rem">
-        Des logiciels pour les gens qui aiment divertir
-        <span class="accent">et se divertir.</span>
-      </h1>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <p class="label">Les apps</p>
-      <div class="roster">
-
-        <a class="card card--content" href="/fr/content/">
-          <div class="card__top">
-            <img class="card__icon" src="/assets/brand/content-icon.png" alt="" width="1024" height="1024">
-            <span class="sticker card__status">Dans TestFlight</span>
-          </div>
-          <h2 class="card__name">Content</h2>
-          <p class="card__what">
-            Films, séries, livres, musique, balados et jeux. Tout ce que vous comptez
-            voir un jour, sur une seule étagère, sans algorithme qui décide de la suite.
-            Vos médias, à votre façon.
-          </p>
-          <p class="card__meta">iPhone, iPad, Mac, Apple TV et Apple Watch. Bientôt sur Android.</p>
-          <span class="card__go">Découvrir Content →</span>
-        </a>
-
-        <a class="card card--plateau" href="/fr/plateau/">
-          <div class="card__top">
-            <img class="card__icon" src="/assets/brand/plateau-icon.svg" alt="" width="1024" height="1024">
-            <span class="sticker card__status">En production</span>
-          </div>
-          <h2 class="card__name">Plateau</h2>
-          <p class="card__what">
-            Une suite de gestion de production pour le cinéma et la télévision au
-            Canada : budget, rapports de coûts, gestion de production et calendrier
-            de postproduction, au même endroit.
-          </p>
-          <p class="card__meta">Bientôt</p>
-          <span class="card__go">Découvrir Plateau →</span>
-        </a>
-
-      </div>
-    </div>
-  </section>
-
+<a class="skip" href="#main">Aller au contenu</a>
+<header><div class="wrap"><a class="logo" href="/fr/">Postal Media</a><nav aria-label="Postal Media"><a href="/fr/content/">Content</a><a href="/fr/plateau/">Plateau</a><a href="/fr/support/">Aide</a></nav><a class="lang" href="/" lang="en" hreflang="en" aria-label="English">EN</a></div></header>
+<main id="main">
+<section class="top c"><div class="wrap">
+<img class="mark" src="/assets/brand/postal-media.svg" alt="Postal Media" width="510" height="240">
+<h1>Des logiciels pour les gens qui aiment divertir <span>et se divertir.</span></h1>
+</div></section>
+<section class="fold c"><div class="wrap">
+<p class="eyebrow">Les apps</p>
+<div class="apps">
+<a class="app" href="/fr/content/">
+<img src="/assets/brand/content-icon.png" alt="" width="1024" height="1024">
+<h2>Content</h2>
+<p>Films, séries, livres, musique, balados et jeux. Tout ce que vous comptez voir un jour, sur une seule étagère, sans algorithme qui décide de la suite. Vos médias, à votre façon.</p>
+<p class="small">iPhone, iPad, Mac, Apple TV et Apple Watch. Bientôt sur Android.</p>
+<span class="tag dot" style="--dot:var(--content)">Dans TestFlight</span>
+<span class="more">Découvrir Content</span>
+</a>
+<a class="app" href="/fr/plateau/">
+<img src="/assets/brand/plateau-icon.svg" alt="" width="1024" height="1024">
+<h2>Plateau</h2>
+<p>Une suite de gestion de production pour le cinéma et la télévision au Canada : budget, rapports de coûts, gestion de production et calendrier de postproduction, au même endroit.</p>
+<p class="small">Bientôt</p>
+<span class="tag dot" style="--dot:var(--plateau)">En production</span>
+<span class="more">Découvrir Plateau</span>
+</a>
+</div>
+</div></section>
 </main>
-
-<footer class="colophon">
-  <div class="wrap">
-    <span>© 2026 Postal Media</span>
-    <span class="spacer"></span>
-    <a href="/fr/content/privacy/">Confidentialité de Content</a>
-    <a href="/fr/content/terms/">Conditions de Content</a>
-    <a href="/fr/support/">Aide</a>
-    <a href="mailto:help@postalmedia.io">help@postalmedia.io</a>
-  </div>
-</footer>
-
+<footer><div class="wrap"><span>© 2026 <a href="/fr/">Postal Media</a></span><a href="/fr/content/privacy/">Confidentialité de Content</a><a href="/fr/content/terms/">Conditions de Content</a><a href="/fr/support/">Aide</a><a href="mailto:help@postalmedia.io">help@postalmedia.io</a></div></footer>
 </body>
 </html>
