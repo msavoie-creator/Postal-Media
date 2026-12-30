@@ -154,7 +154,7 @@ for (const box of still ? [] : document.querySelectorAll('.funnel')) {
     const left = live.length - home, says = left > 0 ? tally.dataset.many.replace('{}', left + (home ? 1 : 0)) : tally.dataset.one; if (tally.textContent !== says) tally.textContent = says;
     rows.forEach((li, k) => li.classList.toggle('in', home >= (k + 1) * live.length / (rows.length + .6)));
     const show = [1 - clamp((p - .04) / .08), clamp((p - .11) / .05) * (1 - clamp((p - .9) / .04)), clamp((p - .93) / .05)];
-    beats.forEach((beat, k) => { beat.style.opacity = show[k].toFixed(3); beat.style.transform = `translateY(${(k ? (1 - show[k]) * 14 : -p * H * .5).toFixed(1)}px)`; });
+    beats.forEach((beat, k) => { beat.style.opacity = show[k].toFixed(3); beat.style.visibility = show[k] < .03 ? 'hidden' : 'visible'; beat.style.transform = `translateY(${(k ? (1 - show[k]) * 14 : -p * H * .5).toFixed(1)}px)`; });
   };
   const where = () => { const r = box.getBoundingClientRect(), run = r.height - pin.offsetHeight; return [run > 0 ? clamp((under - r.top) / run) : 1, clamp(1 - (r.top - under) / (innerHeight - under))]; };
   // The menu stays at the top of the screen, so the page holds still under it.
