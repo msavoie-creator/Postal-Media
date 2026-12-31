@@ -94,7 +94,7 @@ for (const box of document.querySelectorAll('.stacks')) {
 // how it ends, which is also what it is without this file.
 for (const box of still ? [] : document.querySelectorAll('.funnel')) {
   const pin = box.querySelector('.pin'), field = box.querySelector('.field'), phone = box.querySelector('.dev'), mark = phone.querySelector('img'), rows = [...phone.querySelectorAll('li')];
-  const tally = box.querySelector('.num'), beats = [...box.querySelectorAll('.beat')], menu = document.querySelector('header');
+  const tally = box.querySelector('.num'), beats = [...box.querySelectorAll('.beat')], menu = document.querySelector('header'), cue = box.querySelector('.cue');
   const clamp = v => Math.max(0, Math.min(1, v)), lerp = (a, b, t) => a + (b - a) * t, out = t => 1 - (1 - t) ** 3;
   // The same scatter every time.
   let seed = 7; const rnd = () => (seed = seed * 16807 % 2147483647) / 2147483647;
@@ -136,6 +136,7 @@ for (const box of still ? [] : document.querySelectorAll('.funnel')) {
   // `pre` runs while the section is still coming up the screen, `p` while it holds still.
   const draw = (p, pre) => {
     if (drawn === (drawn = p + '/' + pre)) return;
+    if (cue) cue.style.opacity = (1 - clamp(p / .03)).toFixed(3);
     // Walking in among them the whole way, at the pace of the scroll.
     const dolly = .72 + .13 * pre + .8 * (1 - (1 - p) ** 1.5), horizon = H * HORIZON, f = clamp((p - .05) / .9);
     phone.style.transform = `translateY(${((1 - out(clamp(p / .15))) * H * .7 + (.5 - p) * H * .08).toFixed(1)}px) scale(${(.95 + .15 * p).toFixed(4)})`; phone.style.opacity = clamp(p / .04);
@@ -167,3 +168,30 @@ for (const box of still ? [] : document.querySelectorAll('.funnel')) {
 }
 // On a phone the menu scrolls sideways: start with the page you're on in view.
 {const nav=document.querySelector('header nav'),a=nav&&nav.querySelector('[aria-current]');if(a)nav.scrollLeft=a.offsetLeft-nav.offsetLeft-nav.clientWidth/2+a.offsetWidth/2}
+// A row of covers wider than the screen starts in its middle, so it runs off
+// both sides alike, and drifts, so it's plain there's more. A hand on it stops
+// it; it carries on a few seconds after. The scroll takes whole pixels, so the
+// part of one left over goes on the covers themselves, or the drift would step.
+for (const row of document.querySelectorAll('.row')) {
+  const room = () => row.scrollWidth - row.clientWidth;
+  let x = room() / 2, way = 1, held = 0, seen = false, last = 0, hover = false, going = false;
+  const put = () => { const whole = Math.floor(x); row.scrollLeft = whole; row.style.setProperty('--dx', (whole - x).toFixed(2) + 'px'); };
+  row.scrollLeft = x;
+  if (still) continue;
+  const hold = ms => { held = Math.max(held, performance.now() + ms); row.style.removeProperty('--dx'); };
+  for (const e of ['pointerdown', 'touchstart', 'wheel', 'keydown', 'focusin']) row.addEventListener(e, () => hold(4000), { passive: true });
+  row.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') hover = true; });
+  row.addEventListener('pointerleave', () => { hover = false; hold(600); });
+  // The switches above a row take covers out of it.
+  row.parentElement.addEventListener('change', () => hold(1200));
+  const step = now => {
+    if (!seen) { last = 0; going = false; return; }
+    requestAnimationFrame(step);
+    const dt = last ? Math.min(now - last, 50) : 0; last = now;
+    if (hover || now < held) { x = row.scrollLeft; return; }
+    const max = room(); if (max < 2) return;
+    x += way * dt * .022; if (x >= max) { x = max; way = -1; } else if (x <= 0) { x = 0; way = 1; }
+    put();
+  };
+  new IntersectionObserver(([e]) => { seen = e.isIntersecting; if (seen && !going) { going = true; requestAnimationFrame(step); } }).observe(row);
+}
