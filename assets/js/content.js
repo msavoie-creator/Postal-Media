@@ -116,7 +116,7 @@ for (const box of still ? [] : document.querySelectorAll('.funnel')) {
   const HORIZON = .33, DEPTH = [90, 420, 840, 1380, 2050, 2850, 3800, 5000, 6600];
   let W = 0, H = 0, under = -1, live = [], to = {}, drawn = '';
   const lay = () => {
-    const narrow = W < 620, counts = narrow ? [3, 4, 5, 5, 6, 6, 7, 8, 9] : [4, 5, 6, 7, 7, 8, 8, 11, 13], horizon = H * HORIZON, floor = H * .6;
+    const narrow = W < 620, counts = narrow ? [3, 4, 5, 5, 6, 6, 7, 8, 9] : [4, 5, 6, 7, 7, 8, 8, 11, 12], horizon = H * HORIZON, floor = H * .6;
     // On a phone the rows fall away more slowly, so the second and third can still be read.
     const LENS = narrow ? 1700 : 1100, near = LENS / (LENS + DEPTH[0]), last = LENS / (LENS + DEPTH[8]);
     live = []; let n = 0;
